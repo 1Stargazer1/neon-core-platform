@@ -31,6 +31,7 @@
     "publisher",
     "category",
     "operatingSystems",
+    "platformMode",
     "pricingModel",
     "sourceLicense",
     "summary",
@@ -124,13 +125,16 @@
     }
 
     if (!owns(categories, record.category)) errors.push("Category is not supported.");
+    const platformMode = record.platformMode;
+    if (platformMode !== undefined && platformMode !== "bootable") errors.push("Platform mode is not supported.");
     if (
       !Array.isArray(record.operatingSystems) ||
-      record.operatingSystems.length === 0 ||
+      (record.operatingSystems.length === 0 && platformMode !== "bootable") ||
+      (record.operatingSystems.length > 0 && platformMode === "bootable") ||
       record.operatingSystems.some((system) => !owns(operatingSystems, system)) ||
       new Set(record.operatingSystems).size !== record.operatingSystems.length
     ) {
-      errors.push("Operating systems must be a non-empty list of unique supported values.");
+      errors.push("Operating systems must be a non-empty unique supported list, or empty for bootable media.");
     }
     if (!owns(pricingModels, record.pricingModel)) errors.push("Pricing model is not supported.");
 
@@ -325,7 +329,11 @@
 
     const details = document.createElement("dl");
     details.className = "software-card-details";
-    appendDetail(details, "Operating systems", listing.operatingSystemLabels, true);
+    if (listing.platformMode === "bootable") {
+      appendDetail(details, "Platform", "Standalone boot media; no installed operating system required.");
+    } else {
+      appendDetail(details, "Operating systems", listing.operatingSystemLabels, true);
+    }
     appendDetail(details, "Pricing", listing.pricingLabel);
     appendDetail(
       details,
@@ -400,9 +408,24 @@
     resultsGrid.replaceChildren(fragment);
     emptyState.hidden = visibleListings.length !== 0;
     directory.setAttribute("aria-busy", "false");
-    resultsStatus.textContent = visibleListings.length
-      ? `Showing ${visibleListings.length} of ${listings.length} directory entries.`
-      : "No matching directory entries.";
+    const activeFilters = [];
+    if (query) activeFilters.push("Search");
+    if (selectedCategory) {
+      activeFilters.push(`Category: ${categorySelect.selectedOptions[0].textContent}`);
+    }
+    if (selectedOperatingSystems.size) {
+      const selectedLabels = operatingSystemInputs
+        .filter((input) => input.checked)
+        .map((input) => input.closest("label").textContent.trim());
+      activeFilters.push(`Any operating system: ${selectedLabels.join(" or ")}`);
+    }
+    if (selectedPricingModels.size) {
+      const selectedLabels = pricingInputs
+        .filter((input) => input.checked)
+        .map((input) => input.closest("label").textContent.trim());
+      activeFilters.push(`Any pricing model: ${selectedLabels.join(" or ")}`);
+    }
+    resultsStatus.textContent = `Showing ${visibleListings.length} of ${listings.length} directory entries.${activeFilters.length ? ` Active filters: ${activeFilters.join("; ")}.` : ""}`;
   }
 
   async function loadCatalogue() {

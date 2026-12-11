@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://neoncoretools.com/</loc></url>
-  <url><loc>https://neoncoretools.com/pricing</loc></url>
   <url><loc>https://neoncoretools.com/contact</loc></url>
   <url><loc>https://neoncoretools.com/privacy</loc></url>
-  <url><loc>https://neoncoretools.com/software</loc></url>
+  <url><loc>https://neoncoretools.com/hardware-comparison</loc></url>
+  <url><loc>https://neoncoretools.com/game-compatibility</loc></url>
+  <url><loc>https://neoncoretools.com/my-rig</loc></url>
+  <url><loc>https://neoncoretools.com/upgrade-advisor</loc></url>
+  <url><loc>https://neoncoretools.com/rig-identity</loc></url>
   <url><loc>https://neoncoretools.com/tools/aspect-ratio-calculator</loc></url>
   <url><loc>https://neoncoretools.com/tools/data-transfer-calculator</loc></url>
   <url><loc>https://neoncoretools.com/tools/download-time-calculator</loc></url>
@@ -31,4 +34,5 @@
   <url><loc>https://neoncoretools.com/tools/motherboard-ram-compatibility</loc></url>
   <url><loc>https://neoncoretools.com/tools/psu-wattage-estimator</loc></url>
   <url><loc>https://neoncoretools.com/tools/pc-bottleneck-explainer</loc></url>
+  <url><loc>https://neoncoretools.com/software</loc></url>
 </urlset>

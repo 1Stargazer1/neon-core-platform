@@ -1,0 +1,492 @@
+.upgrade-advisor-main {
+  min-height: calc(100vh - 170px);
+  padding-block: 70px 96px;
+}
+
+.upgrade-advisor-shell {
+  width: min(var(--shell), calc(100% - 64px));
+  margin-inline: auto;
+}
+
+.upgrade-advisor-intro {
+  max-width: 860px;
+  margin-bottom: 30px;
+}
+
+.upgrade-advisor-intro .eyebrow {
+  margin-bottom: 18px;
+}
+
+.upgrade-advisor-intro h1 {
+  margin: 0 0 16px;
+  font-size: clamp(42px, 5.5vw, 68px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+.upgrade-advisor-intro > p:last-child {
+  max-width: 780px;
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.upgrade-advisor-notice {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: 30px;
+  padding: 16px 18px;
+  border: var(--border-default);
+  border-left: 2px solid var(--color-secondary);
+  background: var(--card-background);
+}
+
+.upgrade-advisor-notice .mono-label {
+  color: var(--color-secondary);
+}
+
+.upgrade-advisor-notice p {
+  max-width: 980px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.upgrade-advisor-workspace > h2 {
+  margin: 0 0 8px;
+  font-size: var(--font-size-xl);
+}
+
+.upgrade-advisor-workspace-intro {
+  max-width: 760px;
+  margin: 0 0 14px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.upgrade-advisor-status {
+  min-height: 24px;
+  margin: 0 0 12px;
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+}
+
+.upgrade-advisor-error {
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border: var(--border-default);
+  border-left: 2px solid var(--color-secondary);
+  color: var(--color-text-secondary);
+  background: var(--card-background);
+  font-size: var(--font-size-sm);
+}
+
+.upgrade-advisor-profile,
+.upgrade-advisor-form {
+  padding: 20px;
+}
+
+.upgrade-advisor-profile {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+  border-left: 2px solid var(--color-primary);
+}
+
+.upgrade-advisor-profile h3,
+.upgrade-advisor-result-panel h3 {
+  margin: 0 0 8px;
+  font-size: var(--font-size-md);
+}
+
+.upgrade-advisor-result-description {
+  margin: 0 0 12px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.upgrade-advisor-profile p {
+  max-width: 900px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.upgrade-advisor-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.upgrade-advisor-profile-grid .form-control,
+.upgrade-advisor-field .form-control {
+  min-height: 44px;
+}
+
+.upgrade-advisor-field {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-2);
+}
+
+.upgrade-advisor-profile-status {
+  min-height: 18px;
+}
+
+.upgrade-advisor-profile-link {
+  width: fit-content;
+  color: var(--color-primary);
+  font-size: var(--font-size-xs);
+}
+
+.upgrade-advisor-form {
+  display: grid;
+  gap: 16px;
+}
+
+.upgrade-advisor-section {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border: var(--border-default);
+}
+
+.upgrade-advisor-section legend {
+  padding-inline: 8px;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.upgrade-advisor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.upgrade-advisor-wide {
+  grid-column: 1 / -1;
+}
+
+.upgrade-advisor-grid select[multiple] {
+  min-height: 142px;
+  padding-block: 8px;
+}
+
+.upgrade-advisor-help {
+  margin: 12px 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.upgrade-advisor-section > .upgrade-advisor-help {
+  margin: 0 0 14px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.upgrade-advisor-objectives {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.upgrade-advisor-objectives label {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.upgrade-advisor-objectives input {
+  accent-color: var(--color-primary);
+}
+
+.upgrade-advisor-submit {
+  justify-self: start;
+}
+
+.upgrade-advisor-workspace :disabled {
+  cursor: not-allowed;
+  opacity: 0.78;
+}
+
+.upgrade-advisor-results {
+  margin-top: 40px;
+}
+
+.upgrade-advisor-results-heading {
+  margin-bottom: 16px;
+}
+
+.upgrade-advisor-results-heading .mono-label {
+  color: var(--color-primary);
+}
+
+.upgrade-advisor-results-heading h2 {
+  margin: 6px 0 8px;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.upgrade-advisor-results-heading p:last-child {
+  max-width: 920px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.upgrade-advisor-result-panel {
+  min-width: 0;
+  margin-bottom: 14px;
+  padding: 18px;
+  border: var(--border-default);
+  background: var(--card-background);
+}
+
+.upgrade-advisor-result-panel:first-of-type {
+  border-left: 2px solid var(--color-primary);
+}
+
+.upgrade-advisor-empty {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.upgrade-advisor-result-card {
+  padding: 14px 0;
+  border-top: var(--border-default);
+}
+
+.upgrade-advisor-result-card:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.upgrade-advisor-result-card h4 {
+  margin: 0 0 6px;
+  font-size: var(--font-size-sm);
+}
+
+.upgrade-advisor-result-card p,
+.upgrade-advisor-result-card li {
+  margin: 5px 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  overflow-wrap: anywhere;
+}
+
+.upgrade-advisor-result-card ul {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.upgrade-advisor-state {
+  display: inline-block;
+  margin: 0 6px 4px 0;
+  padding: 3px 7px;
+  border: var(--border-default);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.upgrade-advisor-state[data-state="meets"],
+.upgrade-advisor-state[data-state="no-demonstrated-need"] {
+  border-color: var(--color-positive);
+  color: var(--color-positive);
+}
+
+.upgrade-advisor-state[data-state="below"],
+.upgrade-advisor-state[data-state="documented-shortfall"],
+.upgrade-advisor-state[data-state="concern"] {
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+}
+
+.upgrade-advisor-state[data-state="unknown"],
+.upgrade-advisor-state[data-state="insufficient-evidence"] {
+  border-color: var(--color-text-muted);
+  color: var(--color-text-muted);
+}
+
+.upgrade-advisor-comparison-scroll {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.upgrade-advisor-comparison {
+  width: 100%;
+  min-width: 520px;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-size: var(--font-size-xs);
+}
+
+.upgrade-advisor-comparison th,
+.upgrade-advisor-comparison td {
+  padding: 8px;
+  border-top: var(--border-default);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.upgrade-advisor-comparison th {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.upgrade-advisor-comparison td {
+  color: var(--color-text-secondary);
+}
+
+.upgrade-advisor-provenance {
+  display: block;
+  margin-top: 5px;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.upgrade-advisor-comparison details {
+  margin-top: 5px;
+  font-size: 10px;
+}
+
+.upgrade-advisor-comparison details summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--color-primary);
+}
+
+.upgrade-advisor-comparison details ul {
+  margin: 5px 0 0;
+  padding-left: 16px;
+}
+
+.upgrade-advisor-comparison details a {
+  color: var(--color-primary);
+}
+
+.upgrade-advisor-comparison small {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-text-muted);
+}
+
+.upgrade-advisor-disclaimer {
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  border-left: 2px solid var(--color-secondary);
+  color: var(--color-text-secondary);
+  background: var(--card-background);
+  font-size: var(--font-size-xs);
+}
+
+@media (max-width: 760px) {
+  .upgrade-advisor-main {
+    padding-block: 50px 72px;
+  }
+
+  .upgrade-advisor-shell {
+    width: min(var(--shell), calc(100% - 36px));
+  }
+
+  .upgrade-advisor-profile-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .upgrade-advisor-profile-grid > button {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 520px) {
+  .upgrade-advisor-intro h1 {
+    font-size: clamp(36px, 11vw, 48px);
+  }
+
+  .upgrade-advisor-profile,
+  .upgrade-advisor-form,
+  .upgrade-advisor-result-panel {
+    padding: 14px;
+  }
+
+  .upgrade-advisor-profile-grid,
+  .upgrade-advisor-grid,
+  .upgrade-advisor-objectives {
+    grid-template-columns: 1fr;
+  }
+
+  .upgrade-advisor-wide {
+    grid-column: auto;
+  }
+
+}
+
+.upgrade-advisor-details {
+  min-width: 0;
+  padding-top: 12px;
+  border-top: var(--border-default);
+}
+
+.upgrade-advisor-details > summary,
+.upgrade-advisor-component-details > summary {
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.upgrade-advisor-details summary:focus-visible,
+.upgrade-advisor-component-details summary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.upgrade-advisor-details > .upgrade-advisor-help {
+  margin-block: 10px 14px;
+}
+
+.upgrade-advisor-manual-tiers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.upgrade-advisor-component-details {
+  margin-top: 12px;
+}
+
+.upgrade-advisor-component-details .upgrade-advisor-grid {
+  margin-top: 12px;
+}
+
+#advisor-next-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+#advisor-next-steps li {
+  overflow-wrap: anywhere;
+}

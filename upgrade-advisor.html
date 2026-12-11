@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080b12">
+    <meta name="description" content="Explore PC upgrade scenarios using hardware, requirements, priorities, and prices that you enter. No live prices or benchmarks are provided.">
+    <title>Upgrade Advisor | NEON//CORE</title>
+    <link rel="canonical" href="https://neoncoretools.com/upgrade-advisor">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NEON//CORE">
+    <meta property="og:title" content="Upgrade Advisor | NEON//CORE">
+    <meta property="og:description" content="Explore PC upgrade scenarios using hardware, requirements, priorities, and prices that you enter. No live prices or benchmarks are provided.">
+    <meta property="og:url" content="https://neoncoretools.com/upgrade-advisor">
+    <meta property="og:image" content="https://neoncoretools.com/assets/images/social-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="NEON//CORE: digital tools for gaming, technology, and everyday life">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Upgrade Advisor | NEON//CORE">
+    <meta name="twitter:description" content="Explore PC upgrade scenarios using hardware, requirements, priorities, and prices that you enter. No live prices or benchmarks are provided.">
+    <meta name="twitter:image" content="https://neoncoretools.com/assets/images/social-preview.png">
+    <meta name="twitter:image:alt" content="NEON//CORE: digital tools for gaming, technology, and everyday life">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/upgrade-advisor.css">
+    <script src="js/platform.js" defer></script>
+    <script src="js/catalogue-validation.js" defer></script>
+    <script src="js/hardware-comparison.js" defer></script>
+    <script src="js/game-compatibility-engine.js" defer></script>
+    <script src="js/my-rig.js" defer></script>
+    <script src="js/upgrade-advisor.js" defer></script>
+    <script src="js/upgrade-advisor-ui.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a class="brand" href="index.html#top" aria-label="NEON Core home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>NEON<span class="brand-divider">//</span>CORE</span>
+        </a>
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="/#tools">Tools</a>
+          <a class="nav-link" href="/#about">About</a>
+        </nav>
+        <a class="header-action" href="/#pc-tools">Explore PC tools <span aria-hidden="true">↘</span></a>
+      </div>
+    </header>
+
+    <main class="upgrade-advisor-main" id="main-content">
+      <div class="upgrade-advisor-shell">
+        <header class="upgrade-advisor-intro">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> SETUP / UPGRADE ADVISOR</p>
+          <h1>Upgrade only when the <span class="accent-text">evidence supports it.</span></h1>
+          <p>Explore scenarios using details and requirements you provide. Unknowns stay visible; the results are informational, not verified purchasing recommendations.</p>
+        </header>
+
+        <aside class="upgrade-advisor-notice" aria-label="Feature limitations and privacy">
+          <span class="mono-label">MANUAL INPUTS — NO LIVE DATA</span>
+          <p>Configuration, objectives, prices, and observed performance values are temporary and stay in this page. My Rig profiles are loaded locally from this browser. No benchmarks, FPS predictions, live prices, or automatic hardware detection are provided.</p>
+        </aside>
+
+        <section class="upgrade-advisor-workspace" aria-labelledby="advisor-workspace-title" aria-busy="true">
+          <h2 id="advisor-workspace-title">Assess a configuration</h2>
+          <p class="upgrade-advisor-workspace-intro">Start with target games and platform, then add the system details and priorities that apply. Leave anything unknown blank.</p>
+          <p class="upgrade-advisor-status" id="advisor-status" role="status" aria-live="polite" aria-atomic="true">Preparing manual assessment.</p>
+          <div class="upgrade-advisor-error" id="advisor-error" role="alert" hidden></div>
+
+          <section class="upgrade-advisor-profile surface-panel" aria-labelledby="advisor-profile-title">
+            <div>
+              <h3 id="advisor-profile-title">Load from My Rig (optional)</h3>
+              <p>Loading copies profile values into this temporary form. Changes here are never saved back to the profile.</p>
+            </div>
+            <div class="upgrade-advisor-profile-grid">
+              <label class="upgrade-advisor-field" for="advisor-profile">
+                <span class="mono-label">SAVED PROFILE</span>
+                <select class="form-control" id="advisor-profile" disabled><option value="">No profiles available</option></select>
+              </label>
+              <label class="upgrade-advisor-field" for="advisor-profile-gpu">
+                <span class="mono-label">GRAPHICS DEVICE</span>
+                <select class="form-control" id="advisor-profile-gpu" disabled><option value="">No graphics device selected</option></select>
+              </label>
+              <label class="upgrade-advisor-field" for="advisor-profile-storage">
+                <span class="mono-label">GAME STORAGE DEVICE</span>
+                <select class="form-control" id="advisor-profile-storage" disabled><option value="">No storage device selected</option></select>
+              </label>
+              <button class="button button-secondary" id="advisor-profile-load" type="button" disabled>Load profile values</button>
+            </div>
+            <p class="upgrade-advisor-profile-status" id="advisor-profile-status" role="status" aria-live="polite"></p>
+            <a class="upgrade-advisor-profile-link" href="/my-rig">Manage profiles in My Rig</a>
+          </section>
+
+          <form class="upgrade-advisor-form surface-panel" id="upgrade-advisor-form">
+            <fieldset class="upgrade-advisor-section" id="advisor-targets" disabled>
+              <legend>Games and platform</legend>
+              <p class="upgrade-advisor-help upgrade-advisor-wide" id="advisor-games-help">No game catalogue or ProtonDB/Steam Deck compatibility information is included. Enter requirements you have verified yourself; platform and route values are not automatically checked.</p>
+              <div class="upgrade-advisor-grid">
+                <label class="upgrade-advisor-field upgrade-advisor-wide" for="advisor-games" hidden>
+                  <span class="mono-label">CATALOGUE GAMES</span>
+                  <select class="form-control" id="advisor-games" multiple size="5" aria-describedby="advisor-games-help"></select>
+                </label>
+                <label class="upgrade-advisor-field" for="advisor-platform">
+                  <span class="mono-label">PLATFORM</span>
+                  <select class="form-control" id="advisor-platform">
+                    <option value="">Choose a platform</option>
+                    <option value="windows">Windows</option>
+                    <option value="linux">Linux</option>
+                    <option value="macos">macOS</option>
+                    <option value="steam-deck">Steam Deck</option>
+                  </select>
+                </label>
+                <label class="upgrade-advisor-field" for="advisor-linux-route">
+                  <span class="mono-label">LINUX ROUTE</span>
+                  <select class="form-control" id="advisor-linux-route">
+                    <option value="unknown">Unknown / not selected</option>
+                    <option value="native">Native Linux</option>
+                    <option value="proton">Proton</option>
+                  </select>
+                </label>
+              </div>
+              <details class="upgrade-advisor-details upgrade-advisor-wide" id="advisor-manual-game-details" open>
+                <summary>Enter manual game requirements</summary>
+                <p class="upgrade-advisor-help">These requirements are user-provided and independently unverified, not official publisher data. Enter only information you know; an empty tier stays unknown.</p>
+                <div class="upgrade-advisor-grid">
+                  <label class="upgrade-advisor-field" for="advisor-manual-game-name"><span class="mono-label">GAME NAME (OPTIONAL)</span><input class="form-control" id="advisor-manual-game-name" maxlength="120"></label>
+                  <label class="upgrade-advisor-field" for="advisor-manual-game-platform"><span class="mono-label">REQUIREMENT PLATFORM</span><select class="form-control" id="advisor-manual-game-platform"><option value="">Choose when known</option><option value="windows">Windows</option><option value="linux-native">Linux (native)</option><option value="linux-proton">Linux (Proton)</option><option value="macos">macOS</option><option value="steam-deck">Steam Deck</option></select></label>
+                </div>
+                <div class="upgrade-advisor-manual-tiers">
+                  <fieldset class="upgrade-advisor-section" data-manual-tier="minimum">
+                    <legend>Minimum requirements</legend>
+                    <div class="upgrade-advisor-grid">
+                      <label class="upgrade-advisor-field"><span class="mono-label">OPERATING SYSTEM</span><input class="form-control" data-manual-game-key="minimum.operatingSystem" maxlength="200"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">PROCESSOR</span><input class="form-control" data-manual-game-key="minimum.cpu" maxlength="200"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">GRAPHICS HARDWARE</span><input class="form-control" data-manual-game-key="minimum.gpu" maxlength="200"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">RAM (GB)</span><input class="form-control" data-manual-game-key="minimum.memoryGB" type="number" min="0" step="any" inputmode="decimal"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">AVAILABLE STORAGE (GB)</span><input class="form-control" data-manual-game-key="minimum.storageGB" type="number" min="0" step="any" inputmode="decimal"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">STORAGE TYPE</span><select class="form-control" data-manual-game-key="minimum.storageType"><option value="">Not recorded</option><option value="ssd">SSD</option><option value="hdd">HDD</option><option value="other">Other</option></select></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">GRAPHICS API</span><input class="form-control" data-manual-game-key="minimum.graphicsApi" maxlength="200"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">PROCESSOR ARCHITECTURE</span><select class="form-control" data-manual-game-key="minimum.architecture"><option value="unknown">Unknown</option><option value="x86">32-bit x86</option><option value="x86_64">64-bit x86</option><option value="arm64">ARM64</option><option value="universal">Universal</option></select></label>
+                      <label class="upgrade-advisor-field upgrade-advisor-wide"><span class="mono-label">ADDITIONAL QUALIFICATIONS (OPTIONAL)</span><textarea class="form-control" data-manual-game-key="minimum.qualifications" maxlength="1200" rows="2"></textarea></label>
+                    </div>
+                  </fieldset>
+                  <fieldset class="upgrade-advisor-section" data-manual-tier="recommended">
+                    <legend>Recommended requirements</legend>
+                    <div class="upgrade-advisor-grid">
+                      <label class="upgrade-advisor-field"><span class="mono-label">OPERATING SYSTEM</span><input class="form-control" data-manual-game-key="recommended.operatingSystem" maxlength="200"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">PROCESSOR</span><input class="form-control" data-manual-game-key="recommended.cpu" maxlength="200"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">GRAPHICS HARDWARE</span><input class="form-control" data-manual-game-key="recommended.gpu" maxlength="200"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">RAM (GB)</span><input class="form-control" data-manual-game-key="recommended.memoryGB" type="number" min="0" step="any" inputmode="decimal"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">AVAILABLE STORAGE (GB)</span><input class="form-control" data-manual-game-key="recommended.storageGB" type="number" min="0" step="any" inputmode="decimal"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">STORAGE TYPE</span><select class="form-control" data-manual-game-key="recommended.storageType"><option value="">Not recorded</option><option value="ssd">SSD</option><option value="hdd">HDD</option><option value="other">Other</option></select></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">GRAPHICS API</span><input class="form-control" data-manual-game-key="recommended.graphicsApi" maxlength="200"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">PROCESSOR ARCHITECTURE</span><select class="form-control" data-manual-game-key="recommended.architecture"><option value="unknown">Unknown</option><option value="x86">32-bit x86</option><option value="x86_64">64-bit x86</option><option value="arm64">ARM64</option><option value="universal">Universal</option></select></label>
+                      <label class="upgrade-advisor-field upgrade-advisor-wide"><span class="mono-label">ADDITIONAL QUALIFICATIONS (OPTIONAL)</span><textarea class="form-control" data-manual-game-key="recommended.qualifications" maxlength="1200" rows="2"></textarea></label>
+                    </div>
+                  </fieldset>
+                </div>
+              </details>
+            </fieldset>
+
+            <fieldset class="upgrade-advisor-section" id="advisor-current" disabled>
+              <legend>Current or temporary configuration</legend>
+              <p class="upgrade-advisor-help upgrade-advisor-wide">Enter the hardware and operating-system details you know. Blank values remain unknown; manual labels are not treated as verified catalogue evidence.</p>
+              <div class="upgrade-advisor-grid">
+                <label class="upgrade-advisor-field" for="advisor-device-category">
+                  <span class="mono-label">DEVICE CATEGORY</span>
+                  <select class="form-control" id="advisor-device-category">
+                    <option value="unknown">Unknown</option><option value="desktop">Desktop</option>
+                    <option value="laptop">Laptop</option><option value="handheld">Handheld</option><option value="mac">Mac</option>
+                  </select>
+                </label>
+                <label class="upgrade-advisor-field" for="advisor-os-version">
+                  <span class="mono-label">OPERATING SYSTEM / VERSION</span>
+                  <input class="form-control" id="advisor-os-version" maxlength="120" placeholder="e.g. Windows 11">
+                </label>
+                <label class="upgrade-advisor-field" for="advisor-architecture">
+                  <span class="mono-label">ARCHITECTURE</span>
+                  <select class="form-control" id="advisor-architecture">
+                    <option value="unknown">Unknown</option><option value="x86">32-bit x86</option>
+                    <option value="x86_64">64-bit x86</option><option value="arm64">ARM64</option>
+                  </select>
+                </label>
+                <label class="upgrade-advisor-field" for="advisor-cpu" hidden>
+                  <span class="mono-label">CURRENT CPU — CATALOGUE MATCH</span>
+                  <select class="form-control" id="advisor-cpu"><option value="">Not selected / unavailable</option></select>
+                </label>
+                <label class="upgrade-advisor-field" for="advisor-cpu-manual">
+                  <span class="mono-label">CPU LABEL (OPTIONAL)</span>
+                  <input class="form-control" id="advisor-cpu-manual" maxlength="120" placeholder="Manual label; not verified">
+                </label>
+                <label class="upgrade-advisor-field" for="advisor-gpu" hidden>
+                  <span class="mono-label">CURRENT GPU — CATALOGUE MATCH</span>
+                  <select class="form-control" id="advisor-gpu"><option value="">Not selected / unavailable</option></select>
+                </label>
+                <label class="upgrade-advisor-field" for="advisor-gpu-manual">
+                  <span class="mono-label">GPU LABEL (OPTIONAL)</span>
+                  <input class="form-control" id="advisor-gpu-manual" maxlength="120" placeholder="Manual label; not verified">
+                </label>
+                <label class="upgrade-advisor-field" for="advisor-memory">
+                  <span class="mono-label">INSTALLED RAM (GB)</span>
+                  <input class="form-control" id="advisor-memory" type="number" min="0" step="any" inputmode="decimal">
+                </label>
+                <label class="upgrade-advisor-field" for="advisor-memory-type">
+                  <span class="mono-label">MEMORY TYPE</span>
+                  <input class="form-control" id="advisor-memory-type" maxlength="24" placeholder="Optional, e.g. DDR5">
+                </label>
+                <label class="upgrade-advisor-field" for="advisor-storage">
+                  <span class="mono-label">AVAILABLE GAME-DRIVE STORAGE (GB)</span>
+                  <input class="form-control" id="advisor-storage" type="number" min="0" step="any" inputmode="decimal">
+                </label>
+                <label class="upgrade-advisor-field" for="advisor-storage-type">
+                  <span class="mono-label">GAME-DRIVE TECHNOLOGY</span>
+                  <select class="form-control" id="advisor-storage-type">
+                    <option value="unknown">Unknown</option><option value="ssd">SSD / NVMe</option>
+                    <option value="hdd">HDD</option><option value="other">Other</option>
+                  </select>
+                </label>
+                <label class="upgrade-advisor-field" for="advisor-motherboard">
+                  <span class="mono-label">MOTHERBOARD (OPTIONAL)</span>
+                  <input class="form-control" id="advisor-motherboard" maxlength="120">
+                </label>
+                <label class="upgrade-advisor-field" for="advisor-psu">
+                  <span class="mono-label">PSU RATING (W, OPTIONAL)</span>
+                  <input class="form-control" id="advisor-psu" type="number" min="0" step="any" inputmode="decimal">
+                </label>
+                <label class="upgrade-advisor-field upgrade-advisor-wide" for="advisor-cooling">
+                  <span class="mono-label">COOLING (OPTIONAL)</span>
+                  <input class="form-control" id="advisor-cooling" maxlength="240" placeholder="User-entered description only">
+                </label>
+                <details class="upgrade-advisor-details upgrade-advisor-wide" id="advisor-current-manual-details">
+                  <summary>Optional manual CPU/GPU specifications</summary>
+                  <p class="upgrade-advisor-help">These details are user-provided. They enable specification comparisons only; they do not prove gaming performance or compatibility.</p>
+                  <details class="upgrade-advisor-component-details">
+                    <summary>Processor details</summary>
+                    <div class="upgrade-advisor-grid" data-manual-component="current-cpu">
+                      <label class="upgrade-advisor-field"><span class="mono-label">MANUFACTURER</span><input class="form-control" data-manual-key="manufacturer" maxlength="160"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">CATEGORY</span><select class="form-control" data-manual-key="formFactor"><option value="">Not stated</option><option value="desktop">Desktop</option><option value="laptop">Laptop</option><option value="other">Other</option><option value="not-stated">Not stated</option></select></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">ARCHITECTURE</span><input class="form-control" data-manual-key="architecture" maxlength="160"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">PHYSICAL CORES</span><input class="form-control" data-manual-key="physicalCores" type="number" min="0" step="1" inputmode="numeric"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">PERFORMANCE CORES</span><input class="form-control" data-manual-key="performanceCores" type="number" min="0" step="1" inputmode="numeric"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">EFFICIENCY CORES</span><input class="form-control" data-manual-key="efficiencyCores" type="number" min="0" step="1" inputmode="numeric"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">THREADS</span><input class="form-control" data-manual-key="threads" type="number" min="0" step="1" inputmode="numeric"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">BASE CLOCK (MHz)</span><input class="form-control" data-manual-key="baseClockMHz" type="number" min="0" step="any" inputmode="decimal"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">BOOST CLOCK (MHz)</span><input class="form-control" data-manual-key="boostClockMHz" type="number" min="0" step="any" inputmode="decimal"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">CACHE (MB)</span><input class="form-control" data-manual-key="cacheMB" type="number" min="0" step="any" inputmode="decimal"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">CACHE LEVEL</span><input class="form-control" data-manual-key="cacheLevel" maxlength="160"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">SOCKET</span><input class="form-control" data-manual-key="socket" maxlength="160"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">MEMORY TYPES</span><textarea class="form-control" data-manual-key="memoryTypes" maxlength="500" rows="2"></textarea></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">MAX SUPPORTED MEMORY (GB)</span><input class="form-control" data-manual-key="maximumMemoryGB" type="number" min="0" step="any" inputmode="decimal"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">POWER MEASUREMENT DEFINITION</span><input class="form-control" data-manual-key="powerDefinition" maxlength="160"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">POWER VALUE (W)</span><input class="form-control" data-manual-key="powerValueW" type="number" min="0" step="any" inputmode="decimal"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">INTEGRATED GRAPHICS</span><select class="form-control" data-manual-key="integratedGraphics"><option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+                    </div>
+                  </details>
+                  <details class="upgrade-advisor-component-details">
+                    <summary>Graphics hardware details</summary>
+                    <div class="upgrade-advisor-grid" data-manual-component="current-gpu">
+                      <label class="upgrade-advisor-field"><span class="mono-label">MANUFACTURER</span><input class="form-control" data-manual-key="manufacturer" maxlength="160"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">CATEGORY</span><select class="form-control" data-manual-key="formFactor"><option value="">Not stated</option><option value="desktop">Desktop</option><option value="laptop">Laptop</option><option value="integrated">Integrated</option><option value="other">Other</option><option value="not-stated">Not stated</option></select></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">GRAPHICS TYPE</span><select class="form-control" data-manual-key="gpuType"><option value="">Unknown</option><option value="dedicated">Dedicated</option><option value="integrated">Integrated</option><option value="other">Other</option></select></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">ARCHITECTURE</span><input class="form-control" data-manual-key="architecture" maxlength="160"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">DEDICATED GRAPHICS MEMORY (GB)</span><input class="form-control" data-manual-key="memoryCapacityGB" type="number" min="0" step="any" inputmode="decimal"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">SHARED MEMORY (GB)</span><input class="form-control" data-manual-key="sharedMemoryGB" type="number" min="0" step="any" inputmode="decimal"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">MEMORY TYPE</span><input class="form-control" data-manual-key="memoryType" maxlength="160"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">MEMORY BUS WIDTH (bits)</span><input class="form-control" data-manual-key="memoryBusWidthBits" type="number" min="0" step="1" inputmode="numeric"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">MEMORY BANDWIDTH (GB/s)</span><input class="form-control" data-manual-key="memoryBandwidthGBs" type="number" min="0" step="any" inputmode="decimal"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">BASE CLOCK (MHz)</span><input class="form-control" data-manual-key="baseClockMHz" type="number" min="0" step="any" inputmode="decimal"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">BOOST CLOCK (MHz)</span><input class="form-control" data-manual-key="boostClockMHz" type="number" min="0" step="any" inputmode="decimal"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">BOARD POWER (W)</span><input class="form-control" data-manual-key="boardPowerW" type="number" min="0" step="any" inputmode="decimal"></label>
+                      <label class="upgrade-advisor-field"><span class="mono-label">RECOMMENDED SYSTEM POWER (W)</span><input class="form-control" data-manual-key="recommendedSystemPowerW" type="number" min="0" step="any" inputmode="decimal"></label>
+                      <label class="upgrade-advisor-field upgrade-advisor-wide"><span class="mono-label">SUPPORTED GRAPHICS APIs</span><textarea class="form-control" data-manual-key="graphicsApis" maxlength="500" rows="2"></textarea></label>
+                      <label class="upgrade-advisor-field upgrade-advisor-wide"><span class="mono-label">SUPPORTED FEATURES</span><textarea class="form-control" data-manual-key="supportedFeatures" maxlength="500" rows="2"></textarea></label>
+                    </div>
+                  </details>
+                </details>
+              </div>
+            </fieldset>
+
+            <fieldset class="upgrade-advisor-section" id="advisor-objectives" disabled>
+              <legend>Objectives and observed performance</legend>
+              <p class="upgrade-advisor-help upgrade-advisor-wide">Your priorities and observed measurements provide context only; they do not prove a hardware bottleneck.</p>
+              <div class="upgrade-advisor-objectives">
+                <label><input type="checkbox" name="advisor-objective" value="gamingPerformance"> Gaming performance</label>
+                <label><input type="checkbox" name="advisor-objective" value="visualQuality"> Visual quality</label>
+                <label><input type="checkbox" name="advisor-objective" value="higherResolution"> Higher resolution</label>
+                <label><input type="checkbox" name="advisor-objective" value="multitasking"> Multitasking</label>
+                <label><input type="checkbox" name="advisor-objective" value="storageCapacity"> Storage capacity</label>
+                <label><input type="checkbox" name="advisor-objective" value="powerEfficiency"> Power efficiency</label>
+                <label><input type="checkbox" name="advisor-objective" value="platformLongevity"> Platform longevity</label>
+              </div>
+              <div class="upgrade-advisor-grid upgrade-advisor-observed">
+                <label class="upgrade-advisor-field upgrade-advisor-wide" for="advisor-problems">
+                  <span class="mono-label">CURRENT PROBLEMS OR LIMITATIONS (OPTIONAL)</span>
+                  <textarea class="form-control" id="advisor-problems" maxlength="1000" rows="3" placeholder="These notes are user-reported context, not proof of a hardware bottleneck."></textarea>
+                </label>
+                <label class="upgrade-advisor-field" for="advisor-fps"><span class="mono-label">OBSERVED FPS</span><input class="form-control" id="advisor-fps" type="number" min="0" step="any" inputmode="decimal"></label>
+                <label class="upgrade-advisor-field" for="advisor-gpu-use"><span class="mono-label">GPU UTILISATION (%)</span><input class="form-control" id="advisor-gpu-use" type="number" min="0" max="100" step="any" inputmode="decimal"></label>
+                <label class="upgrade-advisor-field" for="advisor-memory-use"><span class="mono-label">MEMORY USE (GB)</span><input class="form-control" id="advisor-memory-use" type="number" min="0" step="any" inputmode="decimal"></label>
+              </div>
+              <p class="upgrade-advisor-help">Observed performance values are self-reported and may vary by game, scene, settings, driver, and measurement method. They are not benchmark evidence.</p>
+            </fieldset>
+
+            <fieldset class="upgrade-advisor-section" id="advisor-candidates" disabled>
+              <legend>Potential replacements and budget</legend>
+              <p class="upgrade-advisor-help upgrade-advisor-wide">Adding a candidate is optional. Compare recorded specifications and compatibility concerns without assuming that a purchase is needed.</p>
+              <div class="upgrade-advisor-grid">
+                <label class="upgrade-advisor-field" for="advisor-cpu-candidate-source">
+                  <span class="mono-label">CPU CANDIDATE SOURCE</span>
+                  <select class="form-control" id="advisor-cpu-candidate-source"><option value="">No candidate</option><option value="catalogue" disabled hidden>Catalogue not published</option><option value="manual">Manual entry</option></select>
+                </label>
+                <label class="upgrade-advisor-field" for="advisor-cpu-candidate">
+                  <span class="mono-label">CATALOGUE CPU CANDIDATE</span>
+                  <select class="form-control" id="advisor-cpu-candidate"><option value="">Select a candidate</option></select>
+                </label>
+                <details class="upgrade-advisor-details upgrade-advisor-wide" data-manual-component="cpu-candidate" hidden>
+                  <summary>Manual CPU candidate specifications</summary>
+                  <p class="upgrade-advisor-help">All entries are optional and user-provided. Use the printed specifications; do not infer missing values from model numbers.</p>
+                  <div class="upgrade-advisor-grid">
+                    <label class="upgrade-advisor-field"><span class="mono-label">MODEL NAME</span><input class="form-control" data-manual-key="model" maxlength="160"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">MANUFACTURER</span><input class="form-control" data-manual-key="manufacturer" maxlength="160"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">CATEGORY</span><select class="form-control" data-manual-key="formFactor"><option value="">Not stated</option><option value="desktop">Desktop</option><option value="laptop">Laptop</option><option value="other">Other</option><option value="not-stated">Not stated</option></select></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">ARCHITECTURE</span><input class="form-control" data-manual-key="architecture" maxlength="160"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">PHYSICAL CORES</span><input class="form-control" data-manual-key="physicalCores" type="number" min="0" step="1" inputmode="numeric"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">PERFORMANCE CORES</span><input class="form-control" data-manual-key="performanceCores" type="number" min="0" step="1" inputmode="numeric"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">EFFICIENCY CORES</span><input class="form-control" data-manual-key="efficiencyCores" type="number" min="0" step="1" inputmode="numeric"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">THREADS</span><input class="form-control" data-manual-key="threads" type="number" min="0" step="1" inputmode="numeric"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">BASE CLOCK (MHz)</span><input class="form-control" data-manual-key="baseClockMHz" type="number" min="0" step="any" inputmode="decimal"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">BOOST CLOCK (MHz)</span><input class="form-control" data-manual-key="boostClockMHz" type="number" min="0" step="any" inputmode="decimal"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">CACHE (MB)</span><input class="form-control" data-manual-key="cacheMB" type="number" min="0" step="any" inputmode="decimal"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">CACHE LEVEL</span><input class="form-control" data-manual-key="cacheLevel" maxlength="160"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">SOCKET</span><input class="form-control" data-manual-key="socket" maxlength="160"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">MEMORY TYPES</span><textarea class="form-control" data-manual-key="memoryTypes" maxlength="500" rows="2"></textarea></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">MAX SUPPORTED MEMORY (GB)</span><input class="form-control" data-manual-key="maximumMemoryGB" type="number" min="0" step="any" inputmode="decimal"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">POWER DEFINITION</span><input class="form-control" data-manual-key="powerDefinition" maxlength="160"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">POWER VALUE (W)</span><input class="form-control" data-manual-key="powerValueW" type="number" min="0" step="any" inputmode="decimal"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">INTEGRATED GRAPHICS</span><select class="form-control" data-manual-key="integratedGraphics"><option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+                  </div>
+                </details>
+                <label class="upgrade-advisor-field" for="advisor-cpu-price">
+                  <span class="mono-label">CPU PRICE (OPTIONAL)</span>
+                  <input class="form-control" id="advisor-cpu-price" type="number" min="0" step="any" inputmode="decimal" placeholder="Unknown">
+                </label>
+                <label class="upgrade-advisor-field" for="advisor-gpu-candidate-source">
+                  <span class="mono-label">GPU CANDIDATE SOURCE</span>
+                  <select class="form-control" id="advisor-gpu-candidate-source"><option value="">No candidate</option><option value="catalogue" disabled hidden>Catalogue not published</option><option value="manual">Manual entry</option></select>
+                </label>
+                <label class="upgrade-advisor-field" for="advisor-gpu-candidate">
+                  <span class="mono-label">CATALOGUE GPU CANDIDATE</span>
+                  <select class="form-control" id="advisor-gpu-candidate"><option value="">Select a candidate</option></select>
+                </label>
+                <details class="upgrade-advisor-details upgrade-advisor-wide" data-manual-component="gpu-candidate" hidden>
+                  <summary>Manual GPU candidate specifications</summary>
+                  <p class="upgrade-advisor-help">All entries are optional and user-provided. Dedicated and shared memory remain separate; specifications are not a performance ranking.</p>
+                  <div class="upgrade-advisor-grid">
+                    <label class="upgrade-advisor-field"><span class="mono-label">MODEL NAME</span><input class="form-control" data-manual-key="model" maxlength="160"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">MANUFACTURER</span><input class="form-control" data-manual-key="manufacturer" maxlength="160"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">CATEGORY</span><select class="form-control" data-manual-key="formFactor"><option value="">Not stated</option><option value="desktop">Desktop</option><option value="laptop">Laptop</option><option value="integrated">Integrated</option><option value="other">Other</option><option value="not-stated">Not stated</option></select></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">GRAPHICS TYPE</span><select class="form-control" data-manual-key="gpuType"><option value="">Unknown</option><option value="dedicated">Dedicated</option><option value="integrated">Integrated</option><option value="other">Other</option></select></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">ARCHITECTURE</span><input class="form-control" data-manual-key="architecture" maxlength="160"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">DEDICATED GRAPHICS MEMORY (GB)</span><input class="form-control" data-manual-key="memoryCapacityGB" type="number" min="0" step="any" inputmode="decimal"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">SHARED MEMORY (GB)</span><input class="form-control" data-manual-key="sharedMemoryGB" type="number" min="0" step="any" inputmode="decimal"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">MEMORY TYPE</span><input class="form-control" data-manual-key="memoryType" maxlength="160"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">MEMORY BUS WIDTH (bits)</span><input class="form-control" data-manual-key="memoryBusWidthBits" type="number" min="0" step="1" inputmode="numeric"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">MEMORY BANDWIDTH (GB/s)</span><input class="form-control" data-manual-key="memoryBandwidthGBs" type="number" min="0" step="any" inputmode="decimal"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">BASE CLOCK (MHz)</span><input class="form-control" data-manual-key="baseClockMHz" type="number" min="0" step="any" inputmode="decimal"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">BOOST CLOCK (MHz)</span><input class="form-control" data-manual-key="boostClockMHz" type="number" min="0" step="any" inputmode="decimal"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">BOARD POWER (W)</span><input class="form-control" data-manual-key="boardPowerW" type="number" min="0" step="any" inputmode="decimal"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">RECOMMENDED SYSTEM POWER (W)</span><input class="form-control" data-manual-key="recommendedSystemPowerW" type="number" min="0" step="any" inputmode="decimal"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">COMPUTE UNIT LABEL</span><input class="form-control" data-manual-key="computeUnitLabel" maxlength="160"></label>
+                    <label class="upgrade-advisor-field"><span class="mono-label">COMPUTE UNIT COUNT</span><input class="form-control" data-manual-key="computeUnitCount" type="number" min="0" step="1" inputmode="numeric"></label>
+                    <label class="upgrade-advisor-field upgrade-advisor-wide"><span class="mono-label">SUPPORTED GRAPHICS APIs</span><textarea class="form-control" data-manual-key="graphicsApis" maxlength="500" rows="2"></textarea></label>
+                    <label class="upgrade-advisor-field upgrade-advisor-wide"><span class="mono-label">SUPPORTED FEATURES</span><textarea class="form-control" data-manual-key="supportedFeatures" maxlength="500" rows="2"></textarea></label>
+                  </div>
+                </details>
+                <label class="upgrade-advisor-field" for="advisor-gpu-price">
+                  <span class="mono-label">GPU PRICE (OPTIONAL)</span>
+                  <input class="form-control" id="advisor-gpu-price" type="number" min="0" step="any" inputmode="decimal" placeholder="Unknown">
+                </label>
+                <label class="upgrade-advisor-field" for="advisor-budget">
+                  <span class="mono-label">MAXIMUM BUDGET (OPTIONAL)</span>
+                  <input class="form-control" id="advisor-budget" type="number" min="0" step="any" inputmode="decimal">
+                </label>
+                <label class="upgrade-advisor-field" for="advisor-currency">
+                  <span class="mono-label">CURRENCY</span>
+                  <select class="form-control" id="advisor-currency">
+                    <option value="AUD">AUD — Australian dollar</option><option value="USD">USD — US dollar</option>
+                    <option value="EUR">EUR — euro</option><option value="GBP">GBP — pound sterling</option>
+                    <option value="NZD">NZD — New Zealand dollar</option>
+                  </select>
+                </label>
+              </div>
+              <p class="upgrade-advisor-help">CPU and GPU candidates are optional and must be entered manually. These inputs are unverified, are not purchasing recommendations, and do not assess RAM or storage replacement candidates.</p>
+            </fieldset>
+
+            <button class="button button-primary upgrade-advisor-submit" id="advisor-submit" type="submit" disabled>Assess evidence and compare</button>
+          </form>
+
+          <section class="upgrade-advisor-results" id="advisor-results" aria-labelledby="advisor-results-title" hidden>
+            <header class="upgrade-advisor-results-heading">
+              <p class="mono-label">ASSESSMENT</p>
+              <h2 id="advisor-results-title">Evidence summary</h2>
+              <p id="advisor-results-summary"></p>
+            </header>
+            <section class="upgrade-advisor-result-panel" aria-labelledby="advisor-next-steps-title">
+              <h3 id="advisor-next-steps-title">Useful next steps</h3>
+              <ul id="advisor-next-steps"></ul>
+            </section>
+            <section class="upgrade-advisor-result-panel" aria-labelledby="advisor-shortfalls-title">
+              <h3 id="advisor-shortfalls-title">Documented hardware limitations</h3>
+              <p class="upgrade-advisor-result-description">Only shortfalls supported by recorded requirements are listed here.</p>
+              <div id="advisor-shortfalls"></div>
+            </section>
+            <section class="upgrade-advisor-result-panel" aria-labelledby="advisor-recommendations-title">
+              <h3 id="advisor-recommendations-title">Potential upgrade considerations</h3>
+              <p class="upgrade-advisor-result-description">Suggestions are conditional considerations, not a requirement or recommendation to purchase hardware.</p>
+              <div id="advisor-recommendations"></div>
+            </section>
+            <section class="upgrade-advisor-result-panel" aria-labelledby="advisor-game-results-title">
+              <h3 id="advisor-game-results-title">Selected game assessments</h3>
+              <p class="upgrade-advisor-result-description">Each game’s minimum and recommended requirements are assessed separately; missing evidence remains unknown.</p>
+              <div id="advisor-game-results"></div>
+            </section>
+            <section class="upgrade-advisor-result-panel" aria-labelledby="advisor-candidate-results-title">
+              <h3 id="advisor-candidate-results-title">Candidate comparisons and compatibility checks</h3>
+              <p class="upgrade-advisor-result-description">Overall assessment outcomes use minimum-requirement evidence. Candidate impacts may also show recommended-tier shortfalls; those comparisons do not change the overall outcome.</p>
+              <div id="advisor-candidate-results"></div>
+            </section>
+            <section class="upgrade-advisor-result-panel" aria-labelledby="advisor-cost-title">
+              <h3 id="advisor-cost-title">Cost summary</h3>
+              <div id="advisor-cost-summary"></div>
+            </section>
+            <section class="upgrade-advisor-result-panel" aria-labelledby="advisor-user-report-title">
+              <h3 id="advisor-user-report-title">User-reported context</h3>
+              <div id="advisor-user-report"></div>
+            </section>
+            <p class="upgrade-advisor-disclaimer" id="advisor-disclaimer"></p>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner section-shell">
+        <a class="brand footer-brand" href="/#top" aria-label="NEON Core home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>NEON<span class="brand-divider">//</span>CORE</span>
+        </a>
+        <p>Gaming tools and setup resources.</p>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a>
+        </nav>
+        <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        <span class="footer-copyright">© <span id="current-year">2026</span> NEON//CORE</span>
+      </div>
+    </footer>
+  </body>
+</html>

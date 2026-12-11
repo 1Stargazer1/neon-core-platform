@@ -105,6 +105,12 @@ The display and mono fonts load from Google Fonts when online. The page uses fal
 
 Use the star on any directory card to add or remove a favorite. The Favorites filter shows saved tools, and the Recently used row links back to tools you have opened. Use **Clear history** to remove recent tools without affecting favorites. The theme button and mobile menu are available on every page.
 
+## Production release
+
+The Cloudflare Workers Build for `main` runs `scripts/deploy-production.mjs`. It verifies and stages only the 99 files listed in `scripts/release-asset-manifest.json`; each file's size and SHA-256 must match the accepted release inventory before deployment. The older `scripts/build-production.mjs` and `scripts/production-asset-manifest.json` remain available for the historical Phase 1 build, but are not used by the current production deploy command.
+
+Run the focused build checks with `node --test tests/approved-release-build.test.mjs tests/production-build.test.mjs`. The approved-release builder writes only the allowlisted website assets into `.production`; build scripts, tests, and inventory files are not included in the deployed asset set.
+
 ## Design system
 
 Shared design tokens and components are at the top of `css/style.css`. Prefer these reusable values and classes when adding a tool instead of introducing new one-off colors or control styles.

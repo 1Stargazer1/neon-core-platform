@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080b12">
+    <meta name="description" content="Compare CPU or GPU specifications that you enter or load from a local My Rig profile. Results are not benchmarks or purchasing recommendations.">
+    <title>Hardware Comparison | NEON//CORE</title>
+    <link rel="canonical" href="https://neoncoretools.com/hardware-comparison">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NEON//CORE">
+    <meta property="og:title" content="Hardware Comparison | NEON//CORE">
+    <meta property="og:description" content="Compare CPU or GPU specifications that you enter or load from a local My Rig profile. Results are not benchmarks or purchasing recommendations.">
+    <meta property="og:url" content="https://neoncoretools.com/hardware-comparison">
+    <meta property="og:image" content="https://neoncoretools.com/assets/images/social-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="NEON//CORE: digital tools for gaming, technology, and everyday life">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hardware Comparison | NEON//CORE">
+    <meta name="twitter:description" content="Compare CPU or GPU specifications that you enter or load from a local My Rig profile. Results are not benchmarks or purchasing recommendations.">
+    <meta name="twitter:image" content="https://neoncoretools.com/assets/images/social-preview.png">
+    <meta name="twitter:image:alt" content="NEON//CORE: digital tools for gaming, technology, and everyday life">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/hardware-comparison.css">
+    <script src="js/platform.js" defer></script>
+    <script src="js/catalogue-validation.js" defer></script>
+    <script src="js/hardware-comparison.js" defer></script>
+    <script src="js/my-rig.js" defer></script>
+    <script src="js/hardware-comparison-ui.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a class="brand" href="index.html#top" aria-label="NEON Core home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>NEON<span class="brand-divider">//</span>CORE</span>
+        </a>
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="/#tools">Tools</a>
+          <a class="nav-link" href="/#about">About</a>
+        </nav>
+        <a class="header-action" href="index.html#tools">Browse tools <span aria-hidden="true">↘</span></a>
+      </div>
+    </header>
+
+    <main class="hardware-comparison-main" id="main-content">
+      <div class="hardware-comparison-shell">
+        <header class="hardware-comparison-intro">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> HARDWARE / COMPARISON</p>
+          <h1>Compare entered <span class="accent-text">specifications.</span></h1>
+          <p>Compare CPU or GPU details you provide, or use hardware saved in My Rig. Values are not independently verified; results are not performance rankings or purchasing recommendations.</p>
+        </header>
+
+        <aside class="hardware-comparison-notice" aria-label="Feature limitations">
+          <span class="mono-label">MANUAL INPUTS — NO POPULATED CATALOGUE</span>
+          <p>Enter specifications yourself or load a My Rig profile. Missing values remain unknown; a numeric difference does not validate the information or predict real-world performance.</p>
+        </aside>
+
+        <section class="hardware-comparison-workspace" aria-labelledby="hardware-comparison-title" aria-busy="true">
+          <h2 id="hardware-comparison-title">Choose components</h2>
+          <p class="hardware-comparison-workspace-intro">Choose a component source for each side. Manual entry and saved My Rig hardware are available.</p>
+          <form class="hardware-comparison-controls surface-panel" id="hardware-comparison-form">
+            <label class="hardware-comparison-field hardware-comparison-family" for="hardware-comparison-family">
+              <span class="mono-label">COMPONENT TYPE</span>
+              <select class="form-control" id="hardware-comparison-family" name="family">
+                <option value="cpu">CPU</option>
+                <option value="gpu">GPU</option>
+              </select>
+            </label>
+            <fieldset class="hardware-comparison-component" id="hardware-comparison-side-a">
+              <legend>Component A</legend>
+              <label class="hardware-comparison-field" for="hardware-comparison-source-a">
+                <span class="mono-label">INPUT SOURCE</span>
+                <select class="form-control" id="hardware-comparison-source-a">
+                  <option value="catalogue" disabled hidden>Catalogue not published</option>
+                  <option value="manual" selected>Enter specifications</option>
+                  <option value="profile">My Rig profile</option>
+                </select>
+              </label>
+              <div id="hardware-comparison-catalogue-fields-a" hidden>
+                <label class="hardware-comparison-field" for="hardware-comparison-a">
+                  <span class="mono-label">CATALOGUE COMPONENT</span>
+                  <input class="form-control" id="hardware-comparison-a" type="search" list="hardware-comparison-options-a" autocomplete="off" placeholder="Catalogue not published">
+                  <datalist id="hardware-comparison-options-a"></datalist>
+                </label>
+              </div>
+              <div class="hardware-comparison-manual" id="hardware-comparison-manual-fields-a" hidden></div>
+              <div class="hardware-comparison-profile-controls" id="hardware-comparison-profile-fields-a" hidden>
+                <label class="hardware-comparison-field" for="hardware-profile-select-a">
+                  <span class="mono-label">SAVED PROFILE</span>
+                  <select class="form-control" id="hardware-profile-select-a"></select>
+                </label>
+                <label class="hardware-comparison-field" for="hardware-profile-component-a">
+                  <span class="mono-label">PROFILE HARDWARE</span>
+                  <select class="form-control" id="hardware-profile-component-a"></select>
+                </label>
+                <p class="hardware-comparison-profile-status" id="hardware-profile-status-a" role="status" aria-live="polite"></p>
+              </div>
+            </fieldset>
+            <fieldset class="hardware-comparison-component" id="hardware-comparison-side-b">
+              <legend>Component B</legend>
+              <label class="hardware-comparison-field" for="hardware-comparison-source-b">
+                <span class="mono-label">INPUT SOURCE</span>
+                <select class="form-control" id="hardware-comparison-source-b">
+                  <option value="catalogue" disabled hidden>Catalogue not published</option>
+                  <option value="manual" selected>Enter specifications</option>
+                  <option value="profile">My Rig profile</option>
+                </select>
+              </label>
+              <div id="hardware-comparison-catalogue-fields-b" hidden>
+                <label class="hardware-comparison-field" for="hardware-comparison-b">
+                  <span class="mono-label">CATALOGUE COMPONENT</span>
+                  <input class="form-control" id="hardware-comparison-b" type="search" list="hardware-comparison-options-b" autocomplete="off" placeholder="Catalogue not published">
+                  <datalist id="hardware-comparison-options-b"></datalist>
+                </label>
+              </div>
+              <div class="hardware-comparison-manual" id="hardware-comparison-manual-fields-b" hidden></div>
+              <div class="hardware-comparison-profile-controls" id="hardware-comparison-profile-fields-b" hidden>
+                <label class="hardware-comparison-field" for="hardware-profile-select-b">
+                  <span class="mono-label">SAVED PROFILE</span>
+                  <select class="form-control" id="hardware-profile-select-b"></select>
+                </label>
+                <label class="hardware-comparison-field" for="hardware-profile-component-b">
+                  <span class="mono-label">PROFILE HARDWARE</span>
+                  <select class="form-control" id="hardware-profile-component-b"></select>
+                </label>
+                <p class="hardware-comparison-profile-status" id="hardware-profile-status-b" role="status" aria-live="polite"></p>
+              </div>
+            </fieldset>
+            <p class="hardware-comparison-help">Manual specifications are user-provided and independently unverified. Missing values remain unknown; no performance winner is calculated.</p>
+            <button class="button button-primary hardware-comparison-submit" id="hardware-comparison-submit" type="submit">Compare components</button>
+          </form>
+
+          <p class="hardware-comparison-status" id="hardware-comparison-status" role="status" aria-live="polite" aria-atomic="true">Preparing manual comparison.</p>
+          <button class="button button-secondary hardware-comparison-retry" id="hardware-comparison-retry" type="button" hidden>Retry loading local data</button>
+          <div class="hardware-comparison-error" id="hardware-comparison-error" role="alert" hidden></div>
+
+          <section class="hardware-comparison-output" id="hardware-comparison-output" aria-labelledby="hardware-comparison-result-title" hidden>
+            <header class="hardware-comparison-result-heading">
+              <p class="mono-label">SPECIFICATION DIFFERENCES</p>
+              <h2 id="hardware-comparison-result-title">Comparison result</h2>
+              <p id="hardware-comparison-context"></p>
+            </header>
+            <div class="hardware-comparison-disclaimer" id="hardware-comparison-disclaimer"></div>
+            <p class="hardware-comparison-result-key">“Not recorded” means no value is available for that field; an incomparable difference is not calculated. Profile-entered specifications are user-reported and are not independently verified.</p>
+            <div class="hardware-comparison-table-scroll" role="region" aria-label="Hardware comparison results; scroll horizontally on narrow screens" tabindex="0">
+              <table class="hardware-comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Specification</th>
+                    <th scope="col" id="hardware-comparison-name-a">Component A</th>
+                    <th scope="col" id="hardware-comparison-name-b">Component B</th>
+                    <th scope="col">Difference (B − A)</th>
+                    <th scope="col">What it means</th>
+                  </tr>
+                </thead>
+                <tbody id="hardware-comparison-rows"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner section-shell">
+        <a class="brand footer-brand" href="/#top" aria-label="NEON Core home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>NEON<span class="brand-divider">//</span>CORE</span>
+        </a>
+        <p>Gaming tools and setup resources.</p>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </nav>
+        <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        <span class="footer-copyright">© <span id="current-year">2026</span> NEON//CORE</span>
+      </div>
+    </footer>
+  </body>
+</html>

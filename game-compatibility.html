@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080b12">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NEON//CORE">
+    <meta property="og:title" content="Game Compatibility | NEON//CORE">
+    <meta property="og:description" content="Compare game requirements you enter with manually entered system details. Results are informational and do not guarantee playability.">
+    <meta property="og:url" content="https://neoncoretools.com/game-compatibility">
+    <meta property="og:image" content="https://neoncoretools.com/assets/images/social-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="NEON//CORE: digital tools for gaming, technology, and everyday life">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Game Compatibility | NEON//CORE">
+    <meta name="twitter:description" content="Compare game requirements you enter with manually entered system details. Results are informational and do not guarantee playability.">
+    <meta name="twitter:image" content="https://neoncoretools.com/assets/images/social-preview.png">
+    <meta name="twitter:image:alt" content="NEON//CORE: digital tools for gaming, technology, and everyday life">
+    <meta name="description" content="Compare game requirements you enter with manually entered system details. Results are informational and do not guarantee playability.">
+    <title>Game Compatibility | NEON//CORE</title>
+    <link rel="canonical" href="https://neoncoretools.com/game-compatibility">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/game-compatibility.css">
+    <script src="js/platform.js" defer></script>
+    <script src="js/catalogue-validation.js" defer></script>
+    <script src="js/hardware-comparison.js" defer></script>
+    <script src="js/game-compatibility-engine.js" defer></script>
+    <script src="js/my-rig.js" defer></script>
+    <script src="js/game-compatibility-ui.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a class="brand" href="index.html#top" aria-label="NEON Core home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>NEON<span class="brand-divider">//</span>CORE</span>
+        </a>
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="/#tools">Tools</a>
+          <a class="nav-link" href="/#about">About</a>
+        </nav>
+        <a class="header-action" href="/#tools">Browse tools <span aria-hidden="true">↘</span></a>
+      </div>
+    </header>
+
+    <main class="game-compatibility-main" id="main-content">
+      <div class="game-compatibility-shell">
+        <header class="game-compatibility-intro">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> GAMING / MANUAL REQUIREMENTS</p>
+          <h1>Assess requirements <span class="accent-text">you provide.</span></h1>
+          <p>Enter game requirements and system details yourself. Different hardware models are not performance-ranked, and meeting minimum requirements does not guarantee playability.</p>
+        </header>
+
+        <aside class="game-compatibility-notice" aria-label="Feature limitations">
+          <span class="mono-label">MANUAL INPUTS — NO POPULATED GAME CATALOGUE</span>
+          <p>Requirements and system information are user-provided and not independently verified. ProtonDB and Steam Deck compatibility data are not included. Assessments are temporary; My Rig profiles stay in this browser.</p>
+        </aside>
+
+        <section class="game-compatibility-workspace" aria-labelledby="game-compatibility-form-title" aria-busy="true">
+          <h2 id="game-compatibility-form-title">Check a game against your system</h2>
+          <p class="game-compatibility-workspace-intro">Choose the game and platform first, then enter or reuse the system details to compare against recorded requirements.</p>
+          <form class="game-compatibility-form surface-panel" id="game-compatibility-form">
+            <div class="game-compatibility-stage">
+              <h3>1. Enter requirements and choose a platform</h3>
+              <p>Use requirements you have verified yourself. Proton and Steam Deck information is not sourced or automatically checked.</p>
+              <fieldset class="game-compatibility-mode" aria-describedby="compat-mode-help">
+                <legend class="mono-label">ASSESSMENT MODE</legend>
+                <label hidden><input type="radio" name="compat-mode" value="catalogue" disabled> Catalogue not published</label>
+                <label><input type="radio" name="compat-mode" value="manual" checked> Enter requirements manually</label>
+              </fieldset>
+              <div id="compat-catalogue-game-fields">
+                <label class="game-compatibility-field" for="compat-game">
+                  <span class="mono-label">CATALOGUE GAME</span>
+                  <input class="form-control" id="compat-game" type="search" list="compat-game-options" autocomplete="off" placeholder="No game catalogue is published" aria-describedby="compat-game-help" required disabled>
+                  <datalist id="compat-game-options"></datalist>
+                </label>
+              </div>
+              <section class="game-compatibility-manual" id="compat-manual-game-fields" aria-labelledby="compat-manual-title" hidden>
+                <h4 id="compat-manual-title">Manual game requirements</h4>
+                <p>These details are user-provided, independently unverified, not official publisher data, and used only for this temporary assessment.</p>
+                <label class="game-compatibility-field" for="compat-manual-name">
+                  <span class="mono-label">GAME NAME (OPTIONAL)</span>
+                  <input class="form-control" id="compat-manual-name" type="text" maxlength="120" autocomplete="off" placeholder="Leave blank if unknown">
+                </label>
+                <label class="game-compatibility-field" for="compat-requirements-platform">
+                  <span class="mono-label">PLATFORM THESE REQUIREMENTS APPLY TO</span>
+                  <select class="form-control" id="compat-requirements-platform">
+                    <option value="windows">Windows</option>
+                    <option value="linux-native">Linux (native)</option>
+                    <option value="linux-proton">Linux (Proton)</option>
+                    <option value="macos">macOS</option>
+                    <option value="steam-deck">Steam Deck</option>
+                  </select>
+                </label>
+                <p class="game-compatibility-help" id="compat-mode-help">Choose the same target platform and route when assessing. Requirements for another platform are never substituted.</p>
+                <fieldset class="game-compatibility-manual-tier">
+                  <legend>Minimum requirements</legend>
+                  <label class="game-compatibility-field" for="compat-min-os"><span class="mono-label">OPERATING SYSTEM</span><input class="form-control" id="compat-min-os" type="text" maxlength="200" placeholder="e.g. Windows 10"></label>
+                  <label class="game-compatibility-field" for="compat-min-cpu"><span class="mono-label">PROCESSOR</span><input class="form-control" id="compat-min-cpu" type="text" maxlength="200" placeholder="Exact model or alternatives"></label>
+                  <label class="game-compatibility-field" for="compat-min-gpu"><span class="mono-label">GRAPHICS HARDWARE</span><input class="form-control" id="compat-min-gpu" type="text" maxlength="200" placeholder="Exact model or alternatives"></label>
+                  <label class="game-compatibility-field" for="compat-min-memory"><span class="mono-label">RAM (GB)</span><input class="form-control" id="compat-min-memory" type="number" min="0" step="any" inputmode="decimal"></label>
+                  <label class="game-compatibility-field" for="compat-min-storage"><span class="mono-label">AVAILABLE STORAGE (GB)</span><input class="form-control" id="compat-min-storage" type="number" min="0" step="any" inputmode="decimal"></label>
+                  <label class="game-compatibility-field" for="compat-min-storage-type"><span class="mono-label">STORAGE TYPE</span><select class="form-control" id="compat-min-storage-type"><option value="">Not specified</option><option value="ssd">SSD</option><option value="hdd">HDD</option><option value="other">Other</option></select></label>
+                  <label class="game-compatibility-field" for="compat-min-api"><span class="mono-label">GRAPHICS API</span><input class="form-control" id="compat-min-api" type="text" maxlength="200" placeholder="e.g. DirectX 12 or Vulkan"></label>
+                  <label class="game-compatibility-field" for="compat-min-architecture"><span class="mono-label">PROCESSOR ARCHITECTURE</span><select class="form-control" id="compat-min-architecture"><option value="unknown">Not specified</option><option value="x86">x86</option><option value="x86_64">x86_64</option><option value="arm64">ARM64</option><option value="universal">Universal</option></select></label>
+                  <label class="game-compatibility-field game-compatibility-qualifications" for="compat-min-qualifications"><span class="mono-label">ADDITIONAL QUALIFICATIONS</span><textarea class="form-control" id="compat-min-qualifications" maxlength="1500" rows="3" placeholder="One qualification per line"></textarea></label>
+                </fieldset>
+                <fieldset class="game-compatibility-manual-tier">
+                  <legend>Recommended requirements</legend>
+                  <label class="game-compatibility-field" for="compat-rec-os"><span class="mono-label">OPERATING SYSTEM</span><input class="form-control" id="compat-rec-os" type="text" maxlength="200" placeholder="e.g. Windows 11"></label>
+                  <label class="game-compatibility-field" for="compat-rec-cpu"><span class="mono-label">PROCESSOR</span><input class="form-control" id="compat-rec-cpu" type="text" maxlength="200" placeholder="Exact model or alternatives"></label>
+                  <label class="game-compatibility-field" for="compat-rec-gpu"><span class="mono-label">GRAPHICS HARDWARE</span><input class="form-control" id="compat-rec-gpu" type="text" maxlength="200" placeholder="Exact model or alternatives"></label>
+                  <label class="game-compatibility-field" for="compat-rec-memory"><span class="mono-label">RAM (GB)</span><input class="form-control" id="compat-rec-memory" type="number" min="0" step="any" inputmode="decimal"></label>
+                  <label class="game-compatibility-field" for="compat-rec-storage"><span class="mono-label">AVAILABLE STORAGE (GB)</span><input class="form-control" id="compat-rec-storage" type="number" min="0" step="any" inputmode="decimal"></label>
+                  <label class="game-compatibility-field" for="compat-rec-storage-type"><span class="mono-label">STORAGE TYPE</span><select class="form-control" id="compat-rec-storage-type"><option value="">Not specified</option><option value="ssd">SSD</option><option value="hdd">HDD</option><option value="other">Other</option></select></label>
+                  <label class="game-compatibility-field" for="compat-rec-api"><span class="mono-label">GRAPHICS API</span><input class="form-control" id="compat-rec-api" type="text" maxlength="200" placeholder="e.g. DirectX 12 or Vulkan"></label>
+                  <label class="game-compatibility-field" for="compat-rec-architecture"><span class="mono-label">PROCESSOR ARCHITECTURE</span><select class="form-control" id="compat-rec-architecture"><option value="unknown">Not specified</option><option value="x86">x86</option><option value="x86_64">x86_64</option><option value="arm64">ARM64</option><option value="universal">Universal</option></select></label>
+                  <label class="game-compatibility-field game-compatibility-qualifications" for="compat-rec-qualifications"><span class="mono-label">ADDITIONAL QUALIFICATIONS</span><textarea class="form-control" id="compat-rec-qualifications" maxlength="1500" rows="3" placeholder="One qualification per line"></textarea></label>
+                </fieldset>
+              </section>
+              <label class="game-compatibility-field" for="compat-platform">
+                <span class="mono-label">YOUR SYSTEM PLATFORM</span>
+                <select class="form-control" id="compat-platform">
+                  <option value="windows">Windows</option>
+                  <option value="linux">Linux</option>
+                  <option value="macos">macOS</option>
+                  <option value="steam-deck">Steam Deck</option>
+                </select>
+              </label>
+              <label class="game-compatibility-field" id="compat-linux-route-field" for="compat-linux-route" hidden>
+                <span class="mono-label">LINUX EXECUTION ROUTE</span>
+                <select class="form-control" id="compat-linux-route">
+                  <option value="unknown">Choose a route</option>
+                  <option value="native">Native Linux</option>
+                  <option value="proton">Proton</option>
+                </select>
+              </label>
+              <p class="game-compatibility-help" id="compat-game-help">Enter requirements and system details that you know. Manual names and specifications are not independently verified.</p>
+            </div>
+
+            <section class="game-compatibility-profile surface-panel" aria-labelledby="compat-profile-title">
+              <h3 id="compat-profile-title">Optional: reuse a saved My Rig profile</h3>
+              <p>Choose the graphics device and storage drive to copy into this temporary assessment. Edits here are not saved back to My Rig. You can also enter system details manually below.</p>
+              <div class="game-compatibility-profile-controls">
+                <label class="game-compatibility-field" for="compat-profile-select">
+                  <span class="mono-label">SAVED PROFILE</span>
+                  <select class="form-control" id="compat-profile-select" disabled>
+                    <option value="">No profiles available</option>
+                  </select>
+                </label>
+                <label class="game-compatibility-field" for="compat-profile-gpu">
+                  <span class="mono-label">GRAPHICS DEVICE</span>
+                  <select class="form-control" id="compat-profile-gpu" disabled>
+                    <option value="">No graphics device selected</option>
+                  </select>
+                </label>
+                <label class="game-compatibility-field" for="compat-profile-storage">
+                  <span class="mono-label">GAME STORAGE DEVICE</span>
+                  <select class="form-control" id="compat-profile-storage" disabled>
+                    <option value="">No storage device selected</option>
+                  </select>
+                </label>
+                <button class="button button-secondary" id="compat-profile-load" type="button" disabled>Load into assessment</button>
+              </div>
+              <p class="game-compatibility-profile-status" id="compat-profile-status" role="status" aria-live="polite"></p>
+              <a class="game-compatibility-profile-link" href="/my-rig">Manage profiles in My Rig</a>
+            </section>
+
+            <div class="game-compatibility-stage">
+              <h3>2. Enter your system configuration</h3>
+              <p>Provide what you know. Leave missing specifications blank; user-entered values are not independently verified.</p>
+              <label class="game-compatibility-field" for="compat-os-version">
+                <span class="mono-label">OPERATING SYSTEM AND VERSION</span>
+                <input class="form-control" id="compat-os-version" type="text" maxlength="120" placeholder="e.g. Windows 11 or Ubuntu 24.04">
+              </label>
+              <label class="game-compatibility-field" for="compat-architecture">
+                <span class="mono-label">SYSTEM ARCHITECTURE</span>
+                <select class="form-control" id="compat-architecture">
+                  <option value="unknown">Unknown / not selected</option>
+                  <option value="x86">32-bit x86</option>
+                  <option value="x86_64">64-bit x86 (Intel / AMD)</option>
+                  <option value="arm64">ARM64 (including Apple Silicon)</option>
+                </select>
+              </label>
+              <label class="game-compatibility-field" for="compat-cpu">
+                <span class="mono-label">CPU — OPTIONAL MANUAL NAME</span>
+                <input class="form-control" id="compat-cpu" type="search" list="compat-cpu-options" autocomplete="off" placeholder="Optional; enter a name">
+                <datalist id="compat-cpu-options"></datalist>
+              </label>
+              <label class="game-compatibility-field" for="compat-gpu">
+                <span class="mono-label">GPU — OPTIONAL MANUAL NAME</span>
+                <input class="form-control" id="compat-gpu" type="search" list="compat-gpu-options" autocomplete="off" placeholder="Optional; enter a name">
+                <datalist id="compat-gpu-options"></datalist>
+              </label>
+              <label class="game-compatibility-field" for="compat-cpu-threads">
+                <span class="mono-label">CPU THREADS</span>
+                <input class="form-control" id="compat-cpu-threads" type="number" min="0" step="1" inputmode="numeric" placeholder="Optional">
+              </label>
+              <label class="game-compatibility-field" for="compat-gpu-memory">
+                <span class="mono-label">GRAPHICS MEMORY (GB)</span>
+                <input class="form-control" id="compat-gpu-memory" type="number" min="0" step="any" inputmode="decimal" placeholder="Optional">
+              </label>
+              <label class="game-compatibility-field" for="compat-memory">
+                <span class="mono-label">SYSTEM MEMORY (GB)</span>
+                <input class="form-control" id="compat-memory" type="number" min="0" step="any" inputmode="decimal">
+              </label>
+              <label class="game-compatibility-field" for="compat-storage">
+                <span class="mono-label">AVAILABLE STORAGE (GB)</span>
+                <input class="form-control" id="compat-storage" type="number" min="0" step="any" inputmode="decimal">
+              </label>
+              <label class="game-compatibility-field" for="compat-storage-type">
+                <span class="mono-label">STORAGE TYPE</span>
+                <select class="form-control" id="compat-storage-type">
+                  <option value="unknown">Unknown</option>
+                  <option value="ssd">SSD</option>
+                  <option value="hdd">HDD</option>
+                  <option value="other">Other</option>
+                </select>
+              </label>
+              <fieldset class="game-compatibility-capabilities" id="compat-api-fieldset">
+                <legend>Graphics API support <span>(self-reported; no system detection)</span></legend>
+                <div class="game-compatibility-api-grid" id="compat-api-inputs"></div>
+              </fieldset>
+
+              <fieldset class="game-compatibility-capabilities" id="compat-additional-fieldset">
+                <legend>Additional capabilities <span>(optional, self-reported)</span></legend>
+                <div class="game-compatibility-capability-grid">
+                  <label class="game-compatibility-field" for="compat-metal">
+                    <span class="mono-label">METAL CAPABILITY</span>
+                    <select class="form-control" id="compat-metal">
+                      <option value="unknown">Unknown</option>
+                      <option value="supported">Supported</option>
+                      <option value="not-supported">Not supported</option>
+                    </select>
+                  </label>
+                  <label class="game-compatibility-field" for="compat-shader-model">
+                    <span class="mono-label">SHADER MODEL</span>
+                    <input class="form-control" id="compat-shader-model" type="text" inputmode="decimal" placeholder="e.g. 6.6">
+                  </label>
+                  <label class="game-compatibility-field" for="compat-drivers">
+                    <span class="mono-label">REQUIRED DRIVER STATE</span>
+                    <select class="form-control" id="compat-drivers">
+                      <option value="unknown">Unknown</option>
+                      <option value="yes">Requirement met</option>
+                      <option value="no">Requirement not met</option>
+                    </select>
+                  </label>
+                  <label class="game-compatibility-field" for="compat-vr">
+                    <span class="mono-label">USING VR</span>
+                    <select class="form-control" id="compat-vr">
+                      <option value="unknown">Unknown</option>
+                      <option value="yes">Yes</option>
+                      <option value="no">No</option>
+                    </select>
+                  </label>
+                  <label class="game-compatibility-field" for="compat-steamvr">
+                    <span class="mono-label">STEAMVR INSTALLED</span>
+                    <select class="form-control" id="compat-steamvr">
+                      <option value="unknown">Unknown</option>
+                      <option value="yes">Yes</option>
+                      <option value="no">No</option>
+                    </select>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+
+            <button class="button button-primary game-compatibility-submit" id="compat-submit" type="submit">Assess requirements</button>
+          </form>
+
+          <p class="game-compatibility-status" id="compat-status" role="status" aria-live="polite" aria-atomic="true">Manual requirements are ready to enter.</p>
+          <button class="button button-secondary game-compatibility-retry" id="compat-retry" type="button" hidden>Retry loading local data</button>
+          <div class="game-compatibility-error" id="compat-error" role="alert" hidden></div>
+
+          <section class="game-compatibility-results" id="compat-results" aria-labelledby="compat-results-title" hidden>
+            <header class="game-compatibility-results-heading">
+              <p class="mono-label">REQUIREMENT ASSESSMENT</p>
+              <h2 id="compat-results-title">Assessment result</h2>
+              <p id="compat-results-disclaimer"></p>
+            </header>
+            <article class="game-compatibility-platform-result" id="compat-platform-result"></article>
+            <div class="game-compatibility-tier-grid">
+              <article class="game-compatibility-tier" id="compat-minimum" aria-labelledby="compat-minimum-title"></article>
+              <article class="game-compatibility-tier" id="compat-recommended" aria-labelledby="compat-recommended-title"></article>
+            </div>
+            <section class="game-compatibility-references" aria-labelledby="compat-references-title">
+              <h3 id="compat-references-title">Evidence and references</h3>
+              <ul id="compat-references"></ul>
+            </section>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner section-shell">
+        <a class="brand footer-brand" href="/#top" aria-label="NEON Core home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>NEON<span class="brand-divider">//</span>CORE</span>
+        </a>
+        <p>Gaming tools and setup resources.</p>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </nav>
+        <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        <span class="footer-copyright">© <span id="current-year">2026</span> NEON//CORE</span>
+      </div>
+    </footer>
+  </body>
+</html>

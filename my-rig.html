@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080b12">
+    <meta name="description" content="Create and manage PC hardware profiles stored in this browser. Import or export profile JSON; profiles do not sync between devices.">
+    <title>My Rig | NEON//CORE</title>
+    <link rel="canonical" href="https://neoncoretools.com/my-rig">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NEON//CORE">
+    <meta property="og:title" content="My Rig | NEON//CORE">
+    <meta property="og:description" content="Create and manage PC hardware profiles stored in this browser. Import or export profile JSON; profiles do not sync between devices.">
+    <meta property="og:url" content="https://neoncoretools.com/my-rig">
+    <meta property="og:image" content="https://neoncoretools.com/assets/images/social-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="NEON//CORE: digital tools for gaming, technology, and everyday life">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="My Rig | NEON//CORE">
+    <meta name="twitter:description" content="Create and manage PC hardware profiles stored in this browser. Import or export profile JSON; profiles do not sync between devices.">
+    <meta name="twitter:image" content="https://neoncoretools.com/assets/images/social-preview.png">
+    <meta name="twitter:image:alt" content="NEON//CORE: digital tools for gaming, technology, and everyday life">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/my-rig.css">
+    <script src="js/platform.js" defer></script>
+    <script src="js/catalogue-validation.js" defer></script>
+    <script src="js/hardware-comparison.js" defer></script>
+    <script src="js/my-rig.js" defer></script>
+    <script src="js/my-rig-ui.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a class="brand" href="index.html#top" aria-label="NEON Core home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>NEON<span class="brand-divider">//</span>CORE</span>
+        </a>
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="/#tools">Tools</a>
+          <a class="nav-link" href="/#about">About</a>
+        </nav>
+        <a class="header-action" href="index.html#tools">Browse tools <span aria-hidden="true">↘</span></a>
+      </div>
+    </header>
+
+    <main class="my-rig-main" id="main-content">
+      <div class="my-rig-shell">
+        <header class="my-rig-intro">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> SETUP / MY RIG</p>
+          <h1>Keep your system <span class="accent-text">configurations.</span></h1>
+          <p>Create private profiles in this browser and reuse manually entered hardware details in the PC tools.</p>
+        </header>
+
+        <aside class="my-rig-notice" aria-label="Profile storage and privacy notice">
+          <span class="mono-label">LOCAL STORAGE — NO DEVICE SYNC</span>
+          <p>Profiles stay in this browser and are not sent to NEON//CORE or synchronised between devices. Clearing browser data may remove them. You control profile JSON imports and exports. Hardware details and capabilities you enter are not independently verified.</p>
+        </aside>
+
+        <section class="my-rig-workspace" aria-labelledby="my-rig-title">
+          <h2 id="my-rig-title">Saved configurations</h2>
+          <p class="my-rig-workspace-intro">Select a profile to review its saved system overview, or create and edit configurations below. Profiles stay in this browser.</p>
+          <p class="my-rig-status" id="my-rig-status" role="status" aria-live="polite" aria-atomic="true">Loading local profiles.</p>
+          <div class="my-rig-error" id="my-rig-error" role="alert" hidden></div>
+
+          <section class="my-rig-active surface-panel" aria-labelledby="my-rig-active-title">
+            <div class="my-rig-active-heading">
+              <div>
+                <p class="mono-label">ACTIVE PROFILE</p>
+                <h3 id="my-rig-active-title">No profile selected</h3>
+              </div>
+              <label class="my-rig-field" for="my-rig-active-select">
+                <span class="mono-label">SWITCH PROFILE</span>
+                <select class="form-control" id="my-rig-active-select" disabled>
+                  <option value="">No saved profiles</option>
+                </select>
+              </label>
+            </div>
+            <p class="my-rig-summary" id="my-rig-summary">Create a profile to store a configuration on this browser.</p>
+            <div class="my-rig-actions" aria-label="Profile actions">
+              <button class="button button-primary" id="my-rig-create" type="button" disabled>Create profile</button>
+              <button class="button button-secondary" id="my-rig-edit" type="button" disabled>Edit profile</button>
+              <button class="button button-secondary" id="my-rig-duplicate" type="button" disabled>Duplicate</button>
+              <button class="button button-secondary" id="my-rig-export" type="button" disabled>Export JSON</button>
+              <button class="button button-secondary" id="my-rig-delete" type="button" disabled>Delete profile</button>
+              <label class="button button-secondary my-rig-import-label" for="my-rig-import">Import JSON</label>
+              <input id="my-rig-import" type="file" accept="application/json,.json" hidden disabled>
+            </div>
+          </section>
+
+          <section class="my-rig-overview surface-panel" id="my-rig-overview" aria-label="Active profile specifications">
+            <h3>System overview</h3>
+            <dl class="my-rig-overview-grid" id="my-rig-overview-grid"></dl>
+          </section>
+
+          <form class="my-rig-form surface-panel" id="my-rig-form" aria-labelledby="my-rig-form-title" hidden>
+            <div class="my-rig-form-heading">
+              <div>
+                <p class="mono-label">PROFILE EDITOR</p>
+                <h3 id="my-rig-form-title">Create profile</h3>
+                <p>Changes are applied only after saving; blank specifications remain unknown.</p>
+              </div>
+              <button class="button button-secondary" id="my-rig-cancel" type="button">Cancel</button>
+            </div>
+
+            <fieldset class="my-rig-fieldset">
+              <legend>Basics</legend>
+              <div class="my-rig-grid">
+                <label class="my-rig-field" for="rig-name">
+                  <span class="mono-label">PROFILE NAME</span>
+                  <input class="form-control" id="rig-name" maxlength="60" required>
+                </label>
+                <label class="my-rig-field" for="rig-category">
+                  <span class="mono-label">DEVICE CATEGORY</span>
+                  <select class="form-control" id="rig-category">
+                    <option value="desktop">Desktop</option>
+                    <option value="laptop">Laptop</option>
+                    <option value="handheld">Handheld</option>
+                    <option value="mac">Mac</option>
+                  </select>
+                </label>
+                <label class="my-rig-field" for="rig-os">
+                  <span class="mono-label">OPERATING SYSTEM</span>
+                  <select class="form-control" id="rig-os">
+                    <option value="unknown">Unknown</option>
+                    <option value="windows">Windows</option>
+                    <option value="linux">Linux</option>
+                    <option value="macos">macOS</option>
+                    <option value="steam-deck">Steam Deck</option>
+                    <option value="other">Other</option>
+                  </select>
+                </label>
+                <label class="my-rig-field" for="rig-os-version">
+                  <span class="mono-label">OS VERSION (OPTIONAL)</span>
+                  <input class="form-control" id="rig-os-version" maxlength="120">
+                </label>
+                <label class="my-rig-field" for="rig-architecture">
+                  <span class="mono-label">CPU ARCHITECTURE</span>
+                  <select class="form-control" id="rig-architecture">
+                    <option value="unknown">Unknown</option>
+                    <option value="x86">32-bit x86</option>
+                    <option value="x86_64">64-bit x86</option>
+                    <option value="arm64">ARM64</option>
+                  </select>
+                </label>
+                <label class="my-rig-field" for="rig-memory">
+                  <span class="mono-label">INSTALLED RAM (GB)</span>
+                  <input class="form-control" id="rig-memory" type="number" min="0" step="any" inputmode="decimal">
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="my-rig-fieldset">
+              <legend>Processor</legend>
+              <p class="my-rig-help">No CPU catalogue is published. Enter a model label yourself; it is not independently verified.</p>
+              <div class="my-rig-grid">
+                <label class="my-rig-field" for="rig-cpu-catalogue" hidden>
+                  <span class="mono-label">CATALOGUE CPU</span>
+                  <input class="form-control" id="rig-cpu-catalogue" type="search" list="rig-cpu-options" autocomplete="off" placeholder="No catalogue published">
+                  <datalist id="rig-cpu-options"></datalist>
+                </label>
+                <label class="my-rig-field" for="rig-cpu-manual">
+                  <span class="mono-label">CPU MODEL / LABEL</span>
+                  <input class="form-control" id="rig-cpu-manual" maxlength="120" placeholder="Optional; not independently verified">
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="my-rig-fieldset">
+              <legend>Graphics devices</legend>
+              <p class="my-rig-help">Keep each integrated or dedicated graphics device separate. User-entered details are not verified.</p>
+              <p class="my-rig-help">No GPU catalogue is published. Enter a model label and specifications yourself; they are not independently verified.</p>
+              <div class="my-rig-device-list" id="rig-graphics-devices"></div>
+              <datalist id="rig-gpu-options"></datalist>
+              <button class="button button-secondary" id="rig-add-gpu" type="button">Add graphics device</button>
+            </fieldset>
+
+            <details class="my-rig-details">
+              <summary>Optional specifications: CPU, memory, display, storage and desktop details</summary>
+              <div class="my-rig-optional-content">
+                <fieldset class="my-rig-fieldset">
+                  <legend>Processor specifications (user-entered)</legend>
+                  <p class="my-rig-help">These optional specifications are entered by you and remain separate from catalogue evidence.</p>
+                  <div class="my-rig-grid">
+                    <label class="my-rig-field" for="rig-cpu-cores"><span class="mono-label">PHYSICAL CORES</span><input class="form-control" id="rig-cpu-cores" type="number" min="0" step="1"></label>
+                    <label class="my-rig-field" for="rig-cpu-pcores"><span class="mono-label">PERFORMANCE CORES</span><input class="form-control" id="rig-cpu-pcores" type="number" min="0" step="1"></label>
+                    <label class="my-rig-field" for="rig-cpu-ecores"><span class="mono-label">EFFICIENCY CORES</span><input class="form-control" id="rig-cpu-ecores" type="number" min="0" step="1"></label>
+                    <label class="my-rig-field" for="rig-cpu-threads"><span class="mono-label">THREADS</span><input class="form-control" id="rig-cpu-threads" type="number" min="0" step="1"></label>
+                    <label class="my-rig-field" for="rig-cpu-base"><span class="mono-label">BASE CLOCK (MHZ)</span><input class="form-control" id="rig-cpu-base" type="number" min="0" step="any"></label>
+                    <label class="my-rig-field" for="rig-cpu-boost"><span class="mono-label">BOOST CLOCK (MHZ)</span><input class="form-control" id="rig-cpu-boost" type="number" min="0" step="any"></label>
+                    <label class="my-rig-field" for="rig-cpu-cache"><span class="mono-label">CACHE (MB)</span><input class="form-control" id="rig-cpu-cache" type="number" min="0" step="any"></label>
+                    <label class="my-rig-field" for="rig-memory-type">
+                      <span class="mono-label">MEMORY TYPE</span>
+                      <select class="form-control" id="rig-memory-type">
+                        <option value="unknown">Unknown</option><option>DDR3</option><option>DDR4</option><option>DDR5</option>
+                        <option>LPDDR4</option><option>LPDDR5</option><option>LPDDR5X</option><option>unified</option><option>other</option>
+                      </select>
+                    </label>
+                    <label class="my-rig-field" for="rig-memory-speed"><span class="mono-label">MEMORY SPEED (MT/S)</span><input class="form-control" id="rig-memory-speed" type="number" min="0" step="any"></label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="my-rig-fieldset">
+                  <legend>Storage devices</legend>
+                  <p class="my-rig-help">Record total and available capacities separately. Unknown values stay blank.</p>
+                  <div class="my-rig-device-list" id="rig-storage-devices"></div>
+                  <button class="button button-secondary" id="rig-add-storage" type="button">Add storage device</button>
+                  <label class="my-rig-field my-rig-game-drive" for="rig-game-drive">
+                    <span class="mono-label">INTENDED GAME INSTALLATION DRIVE</span>
+                    <select class="form-control" id="rig-game-drive"><option value="">Not selected</option></select>
+                  </label>
+                </fieldset>
+
+                <fieldset class="my-rig-fieldset">
+                  <legend>Display</legend>
+                  <div class="my-rig-grid">
+                    <label class="my-rig-field" for="rig-display-width"><span class="mono-label">WIDTH (PX)</span><input class="form-control" id="rig-display-width" type="number" min="0" step="1"></label>
+                    <label class="my-rig-field" for="rig-display-height"><span class="mono-label">HEIGHT (PX)</span><input class="form-control" id="rig-display-height" type="number" min="0" step="1"></label>
+                    <label class="my-rig-field" for="rig-display-refresh"><span class="mono-label">REFRESH RATE (HZ)</span><input class="form-control" id="rig-display-refresh" type="number" min="0" step="any"></label>
+                  </div>
+                  <div class="my-rig-device-list" id="rig-additional-displays"></div>
+                  <button class="button button-secondary" id="rig-add-display" type="button">Add additional display</button>
+                </fieldset>
+
+                <fieldset class="my-rig-fieldset">
+                  <legend>Optional desktop specifications</legend>
+                  <div class="my-rig-grid">
+                    <label class="my-rig-field" for="rig-motherboard"><span class="mono-label">MOTHERBOARD</span><input class="form-control" id="rig-motherboard" maxlength="120"></label>
+                    <label class="my-rig-field" for="rig-psu"><span class="mono-label">POWER SUPPLY (W)</span><input class="form-control" id="rig-psu" type="number" min="0" step="any"></label>
+                    <label class="my-rig-field my-rig-field-wide" for="rig-cooling"><span class="mono-label">COOLING CONFIGURATION</span><input class="form-control" id="rig-cooling" maxlength="240"></label>
+                  </div>
+                </fieldset>
+              </div>
+            </details>
+
+            <div class="my-rig-form-actions">
+              <button class="button button-primary" type="submit">Save profile</button>
+              <button class="button button-secondary" id="my-rig-cancel-bottom" type="button">Cancel</button>
+            </div>
+          </form>
+
+          <nav class="my-rig-feature-links" aria-label="Related PC tools">
+            <a class="button button-secondary" href="/hardware-comparison">Open hardware comparison</a>
+            <a class="button button-secondary" href="/game-compatibility">Open game compatibility</a>
+            <a class="button button-secondary" href="/upgrade-advisor">Open upgrade advisor</a>
+            <a class="button button-secondary" href="/rig-identity">Create a Rig Identity card</a>
+          </nav>
+        </section>
+      </div>
+    </main>
+
+    <dialog class="my-rig-conflict-dialog" id="rig-import-conflict" aria-labelledby="rig-import-conflict-title">
+      <h2 id="rig-import-conflict-title">Profile identifier already exists</h2>
+      <p>A profile with this ID is already saved. Choose explicitly whether to keep both profiles, replace the saved profile, or cancel import.</p>
+      <div class="my-rig-actions">
+        <button class="button button-primary" id="rig-import-keep-both" type="button">Keep both</button>
+        <button class="button button-secondary" id="rig-import-replace" type="button">Replace saved profile</button>
+        <button class="button button-secondary" id="rig-import-cancel" type="button">Cancel import</button>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="footer-inner section-shell">
+        <a class="brand footer-brand" href="index.html#top" aria-label="NEON Core home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>NEON<span class="brand-divider">//</span>CORE</span>
+        </a>
+        <p>Gaming tools and setup resources.</p>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </nav>
+        <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        <span class="footer-copyright">© <span id="current-year">2026</span> NEON//CORE</span>
+      </div>
+    </footer>
+  </body>
+</html>

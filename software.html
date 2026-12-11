@@ -57,12 +57,12 @@
         <header class="software-intro">
           <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> SOFTWARE / DIRECTORY</p>
           <h1>Software for your <span class="accent-text">setup.</span></h1>
-          <p>Browse third-party software for gaming and streaming, hardware monitoring, diagnostics and system tuning, downloads and storage, productivity, and development. Listings show Windows, Linux, and macOS support; confirm current requirements, availability, pricing, and licence terms with each publisher.</p>
+          <p>Browse third-party software for gaming and streaming, hardware monitoring, diagnostics and system tuning, downloads and storage, productivity, and development. Operating-system availability is listed where applicable; confirm current requirements, availability, pricing, and licence terms with each publisher.</p>
         </header>
 
         <aside class="software-preview-notice" aria-label="Software directory information">
           <span class="mono-label">SOFTWARE PLATFORM NOTES</span>
-          <p>The operating systems shown describe software availability, not whether games run on those platforms. Linux support does not imply Steam Deck compatibility. Confirm current requirements, pricing, and licence terms with each publisher.</p>
+          <p>Operating-system filters describe software availability, not whether games run on those platforms; Linux support does not imply Steam Deck compatibility. Tools that do not require an installed operating system are labeled separately. An unknown source licence means the product licence was not classified here. Confirm current requirements, pricing, and licence terms with each publisher.</p>
         </aside>
 
         <section class="software-directory" aria-labelledby="software-results-title" aria-busy="true">
@@ -103,8 +103,8 @@
                 </div>
               </fieldset>
             </div>
-            <p class="software-controls-note" id="software-controls-note">Search matches names, publishers, summaries, and tags. Combine one category with any operating-system and pricing filters.</p>
-            <button class="button button-secondary software-reset" id="software-reset" type="reset" disabled>Reset filters</button>
+            <p class="software-controls-note" id="software-controls-note">Search matches names, publishers, summaries, and tags. Combine one category with operating-system and pricing filters; multiple selections within either filter match any selected value. Bootable tools with no installed-OS requirement appear only when no OS filter is active.</p>
+            <button class="button button-secondary software-reset" id="software-reset" type="reset" disabled>Clear filters</button>
           </form>
 
           <div class="software-results-heading">
@@ -115,7 +115,7 @@
           <p class="software-load-message" id="software-load-message" role="status" aria-live="polite" hidden></p>
           <button class="button button-secondary software-retry" id="software-retry" type="button" hidden>Retry loading directory</button>
           <div class="software-results-grid" id="software-results-grid" aria-describedby="software-results-status"></div>
-          <p class="software-empty-state" id="software-empty-state" hidden>No software matches those search terms and filters. Change or reset your selections.</p>
+          <p class="software-empty-state" id="software-empty-state" hidden>No software listings match those search terms and filters. Change your search or use Clear filters.</p>
         </section>
       </div>
     </main>

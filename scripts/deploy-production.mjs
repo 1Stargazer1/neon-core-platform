@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildProduction, REPOSITORY_ROOT } from "./build-production.mjs";
+import { buildApprovedRelease, REPOSITORY_ROOT } from "./build-approved-release.mjs";
 
 const WRANGLER_VERSION = "4.166.0";
 const WRANGLER_CONFIG = "wrangler.production.jsonc";
@@ -34,7 +34,7 @@ function runWranglerDeploy() {
 }
 
 export async function deployProduction({
-  build = buildProduction,
+  build = buildApprovedRelease,
   deploy = runWranglerDeploy,
 } = {}) {
   await build();

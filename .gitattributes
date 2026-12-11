@@ -1,2 +1,22 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+/404.html -text
+/assets/** -text
+/contact.html -text
+/css/** -text
+/data/manual-runtime/** -text
+/data/software.json -text
+/game-compatibility.html -text
+/hardware-comparison.html -text
+/index.html -text
+/js/** -text
+/my-rig.html -text
+/pricing.html -text
+/privacy.html -text
+/rig-identity.html -text
+/robots.txt -text
+/sitemap.xml -text
+/software.html -text
+/tools/** -text
+/upgrade-advisor.html -text

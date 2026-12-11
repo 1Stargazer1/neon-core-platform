@@ -1,0 +1,371 @@
+.my-rig-main {
+  min-height: calc(100vh - 170px);
+  padding-block: 70px 96px;
+}
+
+.my-rig-shell {
+  width: min(var(--shell), calc(100% - 64px));
+  margin-inline: auto;
+}
+
+.my-rig-intro {
+  max-width: 840px;
+  margin-bottom: 30px;
+}
+
+.my-rig-intro .eyebrow {
+  margin-bottom: 18px;
+}
+
+.my-rig-intro h1 {
+  margin: 0 0 16px;
+  font-size: clamp(42px, 5.5vw, 68px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+.my-rig-intro > p:last-child {
+  max-width: 760px;
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.my-rig-notice {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: 30px;
+  padding: 16px 18px;
+  border: var(--border-default);
+  border-left: 2px solid var(--color-secondary);
+  background: var(--card-background);
+}
+
+.my-rig-notice .mono-label {
+  color: var(--color-secondary);
+}
+
+.my-rig-notice p {
+  max-width: 980px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.my-rig-workspace > h2 {
+  margin: 0 0 8px;
+  font-size: var(--font-size-xl);
+}
+
+.my-rig-workspace-intro {
+  max-width: 760px;
+  margin: 0 0 14px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.my-rig-status {
+  min-height: 24px;
+  margin: 0 0 12px;
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+}
+
+.my-rig-error {
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border: var(--border-default);
+  border-left: 2px solid var(--color-secondary);
+  color: var(--color-text-secondary);
+  background: var(--card-background);
+  font-size: var(--font-size-sm);
+}
+
+.my-rig-active,
+.my-rig-overview,
+.my-rig-form {
+  padding: 20px;
+}
+
+.my-rig-active {
+  border-left: 2px solid var(--color-primary);
+}
+
+.my-rig-active-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.6fr);
+  align-items: end;
+  gap: 20px;
+}
+
+.my-rig-active-heading .mono-label,
+.my-rig-form-heading .mono-label {
+  color: var(--color-primary);
+}
+
+.my-rig-active-heading h3,
+.my-rig-form-heading h3,
+.my-rig-overview h3 {
+  margin: 5px 0 0;
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+}
+
+.my-rig-field {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-2);
+}
+
+.my-rig-field .form-control {
+  min-height: 44px;
+}
+
+.my-rig-summary {
+  margin: 16px 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.my-rig-actions,
+.my-rig-form-actions,
+.my-rig-feature-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.my-rig-import-label {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.my-rig-overview {
+  margin-top: 16px;
+}
+
+.my-rig-overview[hidden] {
+  display: none;
+}
+
+.my-rig-overview h3 {
+  margin-bottom: 14px;
+}
+
+.my-rig-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.my-rig-overview-item {
+  min-width: 0;
+  padding: 12px;
+  border: var(--border-default);
+  background: var(--color-bg-raised);
+}
+
+.my-rig-overview-item dt {
+  margin-bottom: 5px;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.my-rig-overview-item dd {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.my-rig-form {
+  display: grid;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.my-rig-form[hidden] {
+  display: none;
+}
+
+.my-rig-form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.my-rig-form-heading h3 + p {
+  margin: 6px 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.my-rig-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border: var(--border-default);
+}
+
+.my-rig-fieldset legend {
+  padding-inline: 8px;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.my-rig-fieldset > .my-rig-help {
+  margin: 0 0 14px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.my-rig-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.my-rig-field-wide {
+  grid-column: 1 / -1;
+}
+
+.my-rig-help {
+  margin: 12px 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.my-rig-device-list {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.my-rig-device-card {
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+  border: var(--border-default);
+  background: var(--color-bg-raised);
+}
+
+.my-rig-device-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.my-rig-device-heading h4 {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.my-rig-device-card details {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.my-rig-device-card details summary,
+.my-rig-details > summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--color-primary);
+}
+
+.my-rig-device-card details summary:focus-visible,
+.my-rig-details > summary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.my-rig-device-api-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.my-rig-details {
+  padding: 16px;
+  border: var(--border-default);
+}
+
+.my-rig-details > summary {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.my-rig-optional-content {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.my-rig-game-drive {
+  margin-top: 16px;
+}
+
+.my-rig-form-actions {
+  padding-top: 4px;
+}
+
+.my-rig-feature-links {
+  margin-top: 18px;
+}
+
+.my-rig-conflict-dialog {
+  width: min(520px, calc(100% - 32px));
+  padding: 22px;
+  border: var(--border-default);
+  color: var(--color-text);
+  background: var(--color-bg-raised);
+}
+
+.my-rig-conflict-dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+
+.my-rig-conflict-dialog h2 {
+  margin: 0 0 10px;
+  font-size: var(--font-size-lg);
+}
+
+.my-rig-conflict-dialog p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.my-rig-workspace :disabled {
+  cursor: not-allowed;
+  opacity: 0.78;
+}
+
+@media (max-width: 760px) {
+  .my-rig-main {
+    padding-block: 48px 72px;
+  }
+
+  .my-rig-shell {
+    width: min(var(--shell), calc(100% - 36px));
+  }
+
+  .my-rig-active-heading,
+  .my-rig-overview-grid,
+  .my-rig-grid,
+  .my-rig-device-api-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .my-rig-form-heading {
+    align-items: flex-start;
+  }
+}

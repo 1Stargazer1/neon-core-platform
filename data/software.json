@@ -6,7 +6,9 @@
       "name": "AMD Software: Adrenalin Edition",
       "publisher": "Advanced Micro Devices, Inc.",
       "category": "hardware-drivers",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "proprietary",
@@ -14,7 +16,13 @@
         "url": "https://www.amd.com/en/legal/eula/amd-software-eula.html"
       },
       "summary": "Driver and companion suite for supported AMD Radeon graphics. GPU-specific support and features vary by driver and Windows version.",
-      "tags": ["amd", "radeon", "graphics driver", "gpu", "gaming"],
+      "tags": [
+        "amd",
+        "radeon",
+        "graphics driver",
+        "gpu",
+        "gaming"
+      ],
       "officialUrl": "https://www.amd.com/en/products/software/adrenalin.html",
       "verifiedAt": "2026-11-17"
     },
@@ -23,13 +31,21 @@
       "name": "Intel Driver & Support Assistant",
       "publisher": "Intel Corporation",
       "category": "hardware-drivers",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "unknown"
       },
       "summary": "Windows utility that detects supported Intel hardware and offers selected driver and software updates. It does not cover every Intel product or driver and requires a supported browser.",
-      "tags": ["intel", "drivers", "updates", "hardware", "support"],
+      "tags": [
+        "intel",
+        "drivers",
+        "updates",
+        "hardware",
+        "support"
+      ],
       "officialUrl": "https://www.intel.com/content/www/us/en/support/detect.html",
       "verifiedAt": "2026-11-17"
     },
@@ -38,7 +54,9 @@
       "name": "NVIDIA App",
       "publisher": "NVIDIA Corporation",
       "category": "hardware-drivers",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "proprietary",
@@ -46,7 +64,13 @@
         "url": "https://www.nvidia.com/en-us/drivers/nvidia-license/"
       },
       "summary": "Windows companion app for supported NVIDIA GPUs. Supported GPU generations and features vary, so check NVIDIA's current requirements before installing.",
-      "tags": ["nvidia", "drivers", "gpu", "graphics", "gaming"],
+      "tags": [
+        "nvidia",
+        "drivers",
+        "gpu",
+        "graphics",
+        "gaming"
+      ],
       "officialUrl": "https://www.nvidia.com/en-us/software/nvidia-app/",
       "verifiedAt": "2026-11-17"
     },
@@ -55,13 +79,21 @@
       "name": "Alienware Command Center",
       "publisher": "Dell Technologies",
       "category": "hardware-drivers",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "unknown"
       },
       "summary": "Configuration software included with supported Alienware and Dell G systems. Package availability and features depend on the system model and operating system.",
-      "tags": ["alienware", "dell", "device management", "drivers", "hardware"],
+      "tags": [
+        "alienware",
+        "dell",
+        "device management",
+        "drivers",
+        "hardware"
+      ],
       "officialUrl": "https://www.dell.com/support/home/en-us/drivers/DriversDetails?driverId=NRFFW",
       "verifiedAt": "2026-11-17"
     },
@@ -70,13 +102,21 @@
       "name": "MSI Afterburner",
       "publisher": "Micro-Star International",
       "category": "hardware-drivers",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "unknown"
       },
       "summary": "Free Windows GPU monitoring and tuning utility. It supports many GPU brands, but available controls depend on the GPU and driver.",
-      "tags": ["msi", "afterburner", "gpu", "overclocking", "monitoring"],
+      "tags": [
+        "msi",
+        "afterburner",
+        "gpu",
+        "overclocking",
+        "monitoring"
+      ],
       "officialUrl": "https://www.msi.com/Landing/afterburner/afterburner-download/",
       "verifiedAt": "2026-11-17"
     },
@@ -85,13 +125,21 @@
       "name": "ASUS Armoury Crate",
       "publisher": "ASUSTeK Computer Inc.",
       "category": "hardware-drivers",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "unknown"
       },
       "summary": "ASUS device-management and hardware-configuration suite. Supported devices and available modules depend on the model and operating system.",
-      "tags": ["asus", "armoury crate", "device management", "drivers", "hardware"],
+      "tags": [
+        "asus",
+        "armoury crate",
+        "device management",
+        "drivers",
+        "hardware"
+      ],
       "officialUrl": "https://www.asus.com/support/faq/1041654/",
       "verifiedAt": "2026-11-17"
     },
@@ -100,13 +148,21 @@
       "name": "AMD Ryzen Master",
       "publisher": "Advanced Micro Devices, Inc.",
       "category": "hardware-drivers",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "unknown"
       },
       "summary": "Monitoring and tuning utility for compatible Ryzen systems. Requires Windows 10 64-bit or Windows 11 64-bit; supported controls depend on the CPU, motherboard and firmware, and tuning can affect stability.",
-      "tags": ["amd", "ryzen", "cpu", "overclocking", "monitoring"],
+      "tags": [
+        "amd",
+        "ryzen",
+        "cpu",
+        "overclocking",
+        "monitoring"
+      ],
       "officialUrl": "https://www.amd.com/en/products/software/ryzen-master.html",
       "verifiedAt": "2026-11-17"
     },
@@ -115,13 +171,21 @@
       "name": "HWiNFO",
       "publisher": "REALiX",
       "category": "monitoring-diagnostics",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "freemium",
       "sourceLicense": {
         "type": "unknown"
       },
       "summary": "Detailed hardware inventory and monitoring utility. Free for personal, non-commercial use; commercial use requires a paid licence.",
-      "tags": ["hwinfo", "hardware", "sensors", "monitoring", "diagnostics"],
+      "tags": [
+        "hwinfo",
+        "hardware",
+        "sensors",
+        "monitoring",
+        "diagnostics"
+      ],
       "officialUrl": "https://www.hwinfo.com/",
       "downloadUrl": "https://www.hwinfo.com/download/",
       "verifiedAt": "2026-11-17"
@@ -131,13 +195,21 @@
       "name": "CPU-Z",
       "publisher": "CPUID",
       "category": "monitoring-diagnostics",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "unknown"
       },
       "summary": "Windows utility that reports processor, motherboard, memory and graphics information.",
-      "tags": ["cpuid", "cpu", "memory", "motherboard", "hardware"],
+      "tags": [
+        "cpuid",
+        "cpu",
+        "memory",
+        "motherboard",
+        "hardware"
+      ],
       "officialUrl": "https://www.cpuid.com/softwares/cpu-z.html",
       "downloadUrl": "https://www.cpuid.com/softwares/cpu-z.html",
       "verifiedAt": "2026-11-17"
@@ -147,13 +219,21 @@
       "name": "GPU-Z",
       "publisher": "TechPowerUp",
       "category": "monitoring-diagnostics",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "unknown"
       },
       "summary": "Windows utility for graphics-adapter and sensor information. Free-use terms include redistribution restrictions.",
-      "tags": ["techpowerup", "gpu", "graphics", "sensors", "hardware"],
+      "tags": [
+        "techpowerup",
+        "gpu",
+        "graphics",
+        "sensors",
+        "hardware"
+      ],
       "officialUrl": "https://www.techpowerup.com/gpuz/",
       "verifiedAt": "2026-11-17"
     },
@@ -162,7 +242,9 @@
       "name": "CrystalDiskInfo",
       "publisher": "Crystal Dew World",
       "category": "monitoring-diagnostics",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "open-source",
@@ -170,7 +252,13 @@
         "url": "https://github.com/hiyohiyo/CrystalDiskInfo/blob/master/LICENSE.txt"
       },
       "summary": "Windows utility for monitoring disk health and SMART status. Available features depend on the storage device and interface.",
-      "tags": ["crystaldiskinfo", "storage", "disk health", "smart", "diagnostics"],
+      "tags": [
+        "crystaldiskinfo",
+        "storage",
+        "disk health",
+        "smart",
+        "diagnostics"
+      ],
       "officialUrl": "https://crystalmark.info/en/software/crystaldiskinfo/",
       "downloadUrl": "https://crystalmark.info/en/download/",
       "verifiedAt": "2026-11-17"
@@ -180,15 +268,21 @@
       "name": "CrystalDiskMark",
       "publisher": "Crystal Dew World",
       "category": "monitoring-diagnostics",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
-        "type": "open-source",
-        "identifier": "MIT",
-        "url": "https://github.com/hiyohiyo/CrystalDiskMark/blob/master/DiskMark.h"
+        "type": "unknown"
       },
       "summary": "Windows storage benchmark. Repeated tests write to storage and can contribute to SSD or USB-flash-device wear.",
-      "tags": ["crystaldiskmark", "storage", "benchmark", "ssd", "performance"],
+      "tags": [
+        "crystaldiskmark",
+        "storage",
+        "benchmark",
+        "ssd",
+        "performance"
+      ],
       "officialUrl": "https://crystalmark.info/en/software/crystaldiskmark/",
       "downloadUrl": "https://crystalmark.info/en/download/",
       "verifiedAt": "2026-11-17"
@@ -198,7 +292,10 @@
       "name": "OCCT",
       "publisher": "OCBASE",
       "category": "monitoring-diagnostics",
-      "operatingSystems": ["windows", "linux"],
+      "operatingSystems": [
+        "windows",
+        "linux"
+      ],
       "pricingModel": "freemium",
       "sourceLicense": {
         "type": "proprietary",
@@ -206,7 +303,13 @@
         "url": "https://www.ocbase.com/eula"
       },
       "summary": "Hardware stress-testing and monitoring suite with CPU, GPU and memory tests. Free for personal use; commercial use requires a paid licence. Stress tests can cause high temperatures and load.",
-      "tags": ["occt", "memory testing", "stress test", "stability", "hardware"],
+      "tags": [
+        "occt",
+        "memory testing",
+        "stress test",
+        "stability",
+        "hardware"
+      ],
       "officialUrl": "https://www.ocbase.com/occt-personal-use",
       "downloadUrl": "https://www.ocbase.com/download-personal",
       "verifiedAt": "2026-11-17"
@@ -216,7 +319,11 @@
       "name": "OBS Studio",
       "publisher": "OBS Project",
       "category": "creative-productivity",
-      "operatingSystems": ["windows", "macos", "linux"],
+      "operatingSystems": [
+        "windows",
+        "macos",
+        "linux"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "open-source",
@@ -224,7 +331,13 @@
         "url": "https://github.com/obsproject/obs-studio/blob/master/COPYING"
       },
       "summary": "Free, open-source software for live streaming and video recording. Official builds are available for Windows, macOS and Linux; requirements vary by platform.",
-      "tags": ["obs", "streaming", "recording", "video", "broadcast"],
+      "tags": [
+        "obs",
+        "streaming",
+        "recording",
+        "video",
+        "broadcast"
+      ],
       "officialUrl": "https://obsproject.com/",
       "downloadUrl": "https://obsproject.com/download",
       "verifiedAt": "2026-11-17"
@@ -234,7 +347,11 @@
       "name": "Blender",
       "publisher": "Blender Foundation",
       "category": "creative-productivity",
-      "operatingSystems": ["windows", "macos", "linux"],
+      "operatingSystems": [
+        "windows",
+        "macos",
+        "linux"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "open-source",
@@ -242,7 +359,13 @@
         "url": "https://www.blender.org/about/license/"
       },
       "summary": "Free, open-source 3D creation suite. Check Blender's current operating-system and GPU requirements before installing.",
-      "tags": ["blender", "3d", "modelling", "animation", "rendering"],
+      "tags": [
+        "blender",
+        "3d",
+        "modelling",
+        "animation",
+        "rendering"
+      ],
       "officialUrl": "https://www.blender.org/",
       "downloadUrl": "https://www.blender.org/download/",
       "verifiedAt": "2026-11-17"
@@ -252,7 +375,11 @@
       "name": "GIMP",
       "publisher": "GIMP Development Team",
       "category": "creative-productivity",
-      "operatingSystems": ["windows", "macos", "linux"],
+      "operatingSystems": [
+        "windows",
+        "macos",
+        "linux"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "open-source",
@@ -260,7 +387,13 @@
         "url": "https://www.gimp.org/about/COPYING"
       },
       "summary": "Free, open-source raster image editor for Windows, macOS and Linux. Minimum operating-system requirements depend on the package and release.",
-      "tags": ["gimp", "image editing", "photo editing", "graphics", "raster"],
+      "tags": [
+        "gimp",
+        "image editing",
+        "photo editing",
+        "graphics",
+        "raster"
+      ],
       "officialUrl": "https://www.gimp.org/",
       "downloadUrl": "https://www.gimp.org/downloads/",
       "verifiedAt": "2026-11-17"
@@ -270,7 +403,11 @@
       "name": "Krita",
       "publisher": "Krita Foundation",
       "category": "creative-productivity",
-      "operatingSystems": ["windows", "macos", "linux"],
+      "operatingSystems": [
+        "windows",
+        "macos",
+        "linux"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "open-source",
@@ -278,7 +415,13 @@
         "url": "https://krita.org/en/about/license/"
       },
       "summary": "Free, open-source digital painting and illustration software. Optional paid store editions are available; check current system requirements.",
-      "tags": ["krita", "digital painting", "illustration", "drawing", "art"],
+      "tags": [
+        "krita",
+        "digital painting",
+        "illustration",
+        "drawing",
+        "art"
+      ],
       "officialUrl": "https://krita.org/en/",
       "downloadUrl": "https://krita.org/en/download/",
       "verifiedAt": "2026-11-17"
@@ -288,7 +431,11 @@
       "name": "Audacity",
       "publisher": "Audacity Team",
       "category": "creative-productivity",
-      "operatingSystems": ["windows", "macos", "linux"],
+      "operatingSystems": [
+        "windows",
+        "macos",
+        "linux"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "open-source",
@@ -296,7 +443,13 @@
         "url": "https://github.com/audacity/audacity/blob/master/LICENSE.txt"
       },
       "summary": "Free, open-source multi-track audio editor and recorder for Windows, macOS and Linux.",
-      "tags": ["audacity", "audio", "recording", "editing", "podcast"],
+      "tags": [
+        "audacity",
+        "audio",
+        "recording",
+        "editing",
+        "podcast"
+      ],
       "officialUrl": "https://www.audacityteam.org/",
       "downloadUrl": "https://www.audacityteam.org/download/",
       "verifiedAt": "2026-11-17"
@@ -306,7 +459,9 @@
       "name": "7-Zip",
       "publisher": "Igor Pavlov",
       "category": "development-utilities",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "open-source",
@@ -314,7 +469,13 @@
         "url": "https://www.7-zip.org/license.txt"
       },
       "summary": "Free, open-source file archiver for Windows. Its components have different licence terms, including an unRAR restriction.",
-      "tags": ["7-zip", "archive", "compression", "files", "utility"],
+      "tags": [
+        "7-zip",
+        "archive",
+        "compression",
+        "files",
+        "utility"
+      ],
       "officialUrl": "https://www.7-zip.org/",
       "downloadUrl": "https://www.7-zip.org/download.html",
       "verifiedAt": "2026-11-17"
@@ -324,7 +485,11 @@
       "name": "Visual Studio Code",
       "publisher": "Microsoft",
       "category": "development-utilities",
-      "operatingSystems": ["windows", "macos", "linux"],
+      "operatingSystems": [
+        "windows",
+        "macos",
+        "linux"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "proprietary",
@@ -332,7 +497,13 @@
         "url": "https://code.visualstudio.com/license"
       },
       "summary": "Microsoft's free code editor distribution. Its product licence is proprietary and distinct from the MIT-licensed Code-OSS source project.",
-      "tags": ["visual studio code", "vscode", "editor", "programming", "development"],
+      "tags": [
+        "visual studio code",
+        "vscode",
+        "editor",
+        "programming",
+        "development"
+      ],
       "officialUrl": "https://code.visualstudio.com/",
       "downloadUrl": "https://code.visualstudio.com/Download",
       "verifiedAt": "2026-11-17"
@@ -342,7 +513,11 @@
       "name": "Git",
       "publisher": "The Git Project",
       "category": "development-utilities",
-      "operatingSystems": ["windows", "macos", "linux"],
+      "operatingSystems": [
+        "windows",
+        "macos",
+        "linux"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "open-source",
@@ -350,7 +525,13 @@
         "url": "https://github.com/git/git/blob/master/COPYING"
       },
       "summary": "Free, open-source distributed version-control system available for Windows, macOS and Linux.",
-      "tags": ["git", "version control", "source control", "development", "repository"],
+      "tags": [
+        "git",
+        "version control",
+        "source control",
+        "development",
+        "repository"
+      ],
       "officialUrl": "https://git-scm.com/",
       "downloadUrl": "https://git-scm.com/downloads",
       "verifiedAt": "2026-11-17"
@@ -360,7 +541,10 @@
       "name": "GitHub Desktop",
       "publisher": "GitHub, Inc.",
       "category": "development-utilities",
-      "operatingSystems": ["windows", "macos"],
+      "operatingSystems": [
+        "windows",
+        "macos"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "open-source",
@@ -368,7 +552,13 @@
         "url": "https://github.com/desktop/desktop/blob/development/LICENSE"
       },
       "summary": "Desktop Git client for GitHub workflows. Official support is for Windows and macOS; there is no official Linux build.",
-      "tags": ["github desktop", "git", "version control", "repository", "github"],
+      "tags": [
+        "github desktop",
+        "git",
+        "version control",
+        "repository",
+        "github"
+      ],
       "officialUrl": "https://desktop.github.com/",
       "downloadUrl": "https://desktop.github.com/download/",
       "verifiedAt": "2026-11-17"
@@ -378,7 +568,11 @@
       "name": "Python",
       "publisher": "Python Software Foundation",
       "category": "development-utilities",
-      "operatingSystems": ["windows", "macos", "linux"],
+      "operatingSystems": [
+        "windows",
+        "macos",
+        "linux"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "open-source",
@@ -386,7 +580,13 @@
         "url": "https://docs.python.org/3/license.html"
       },
       "summary": "Free, open-source programming language and runtime available for Windows, macOS and Linux. Supported systems and installers vary by release.",
-      "tags": ["python", "programming", "language", "development", "scripting"],
+      "tags": [
+        "python",
+        "programming",
+        "language",
+        "development",
+        "scripting"
+      ],
       "officialUrl": "https://www.python.org/",
       "downloadUrl": "https://www.python.org/downloads/",
       "verifiedAt": "2026-11-17"
@@ -396,7 +596,9 @@
       "name": "Notepad++",
       "publisher": "Don Ho",
       "category": "development-utilities",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "open-source",
@@ -404,7 +606,13 @@
         "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/blob/master/LICENSE"
       },
       "summary": "Free, open-source text and source-code editor for Windows. Supported Windows versions depend on the current release.",
-      "tags": ["notepad++", "text editor", "code editor", "programming", "windows"],
+      "tags": [
+        "notepad++",
+        "text editor",
+        "code editor",
+        "programming",
+        "windows"
+      ],
       "officialUrl": "https://notepad-plus-plus.org/",
       "downloadUrl": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/latest",
       "verifiedAt": "2026-11-17"
@@ -414,7 +622,9 @@
       "name": "WinDirStat",
       "publisher": "WinDirStat Project",
       "category": "development-utilities",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "open-source",
@@ -422,7 +632,13 @@
         "url": "https://github.com/windirstat/windirstat/blob/master/LICENSE.md"
       },
       "summary": "Free, open-source Windows disk-usage viewer. Review its file selections carefully before taking cleanup actions.",
-      "tags": ["windirstat", "disk usage", "storage", "files", "cleanup"],
+      "tags": [
+        "windirstat",
+        "disk usage",
+        "storage",
+        "files",
+        "cleanup"
+      ],
       "officialUrl": "https://windirstat.net/",
       "downloadUrl": "https://windirstat.net/download.html",
       "verifiedAt": "2026-11-17"
@@ -432,13 +648,22 @@
       "name": "LatencyMon",
       "publisher": "Resplendence Software",
       "category": "monitoring-diagnostics",
-      "operatingSystems": ["windows"],
-      "pricingModel": "free",
+      "operatingSystems": [
+        "windows"
+      ],
+      "pricingModel": "freemium",
       "sourceLicense": {
-        "type": "proprietary"
+        "type": "unknown"
       },
-      "summary": "Windows utility for investigating audio dropouts, driver latency and DPC/ISR latency issues. Advanced troubleshooting tool for audio professionals and advanced users.",
-      "tags": ["latency", "audio", "dpc", "driver", "diagnostics", "troubleshooting"],
+      "summary": "Windows utility for investigating audio dropouts, driver latency and DPC/ISR latency issues. Home and Professional editions differ; check current feature and licence terms before use.",
+      "tags": [
+        "latency",
+        "audio",
+        "dpc",
+        "driver",
+        "diagnostics",
+        "troubleshooting"
+      ],
       "officialUrl": "https://www.resplendence.com/latencymon",
       "verifiedAt": "2026-11-17"
     },
@@ -447,7 +672,9 @@
       "name": "Autoruns",
       "publisher": "Sysinternals (Microsoft)",
       "category": "monitoring-diagnostics",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "proprietary",
@@ -455,7 +682,14 @@
         "url": "https://learn.microsoft.com/en-us/sysinternals/license-terms"
       },
       "summary": "Windows utility for inspecting startup applications, services and other automatically launched components. Advanced tool for troubleshooting unwanted startup behaviour.",
-      "tags": ["autoruns", "startup", "services", "sysinternals", "diagnostics", "malware"],
+      "tags": [
+        "autoruns",
+        "startup",
+        "services",
+        "sysinternals",
+        "diagnostics",
+        "malware"
+      ],
       "officialUrl": "https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns",
       "verifiedAt": "2026-11-17"
     },
@@ -464,7 +698,9 @@
       "name": "RAMMap",
       "publisher": "Sysinternals (Microsoft)",
       "category": "monitoring-diagnostics",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "proprietary",
@@ -472,7 +708,14 @@
         "url": "https://learn.microsoft.com/en-us/sysinternals/license-terms"
       },
       "summary": "Windows utility for analysing physical memory usage and cached memory allocation. Advanced memory diagnostics for system optimization and troubleshooting.",
-      "tags": ["rammap", "memory", "ram", "cache", "sysinternals", "diagnostics"],
+      "tags": [
+        "rammap",
+        "memory",
+        "ram",
+        "cache",
+        "sysinternals",
+        "diagnostics"
+      ],
       "officialUrl": "https://learn.microsoft.com/en-us/sysinternals/downloads/rammap",
       "verifiedAt": "2026-11-17"
     },
@@ -481,22 +724,34 @@
       "name": "MemTest86",
       "publisher": "Passmark Software",
       "category": "monitoring-diagnostics",
-      "operatingSystems": ["windows", "linux", "macos"],
-      "pricingModel": "free",
+      "operatingSystems": [],
+      "pricingModel": "freemium",
       "sourceLicense": {
-        "type": "proprietary"
+        "type": "unknown"
       },
-      "summary": "Free RAM testing utility available as bootable media for Windows, Linux and macOS systems. Requires bootable media creation and testing from outside the operating system.",
-      "tags": ["memtest86", "memory", "ram", "stability", "diagnostics", "testing"],
+      "summary": "Bootable memory tester that starts from USB media without an installed operating system. Check the publisher's documentation for supported hardware and edition requirements.",
+      "tags": [
+        "memtest86",
+        "memory",
+        "ram",
+        "stability",
+        "diagnostics",
+        "testing"
+      ],
       "officialUrl": "https://www.memtest86.com/",
-      "verifiedAt": "2026-11-17"
+      "verifiedAt": "2026-11-17",
+      "platformMode": "bootable"
     },
     {
       "id": "smartmontools",
       "name": "smartmontools",
       "publisher": "smartmontools Project",
       "category": "monitoring-diagnostics",
-      "operatingSystems": ["windows", "linux", "macos"],
+      "operatingSystems": [
+        "windows",
+        "linux",
+        "macos"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "open-source",
@@ -504,7 +759,14 @@
         "url": "https://github.com/smartmontools/smartmontools/blob/master/COPYING"
       },
       "summary": "Free, open-source utility for monitoring disk and SSD health via SMART information. Available for Windows, Linux and macOS with optional GUI tools.",
-      "tags": ["smartmontools", "storage", "smart", "disk health", "ssd", "hdd"],
+      "tags": [
+        "smartmontools",
+        "storage",
+        "smart",
+        "disk health",
+        "ssd",
+        "hdd"
+      ],
       "officialUrl": "https://www.smartmontools.org/",
       "verifiedAt": "2026-11-17"
     },
@@ -513,13 +775,22 @@
       "name": "USB Device Tree Viewer",
       "publisher": "Uwe Sieber",
       "category": "monitoring-diagnostics",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
-        "type": "proprietary"
+        "type": "unknown"
       },
       "summary": "Windows utility for inspecting USB devices, controllers, connection speeds and port information. Useful for diagnosing USB connectivity and performance issues.",
-      "tags": ["usb", "devices", "ports", "connection", "hardware", "diagnostics"],
+      "tags": [
+        "usb",
+        "devices",
+        "ports",
+        "connection",
+        "hardware",
+        "diagnostics"
+      ],
       "officialUrl": "https://www.uwe-sieber.de/usbtreeview_e.html",
       "verifiedAt": "2026-11-17"
     },
@@ -528,13 +799,22 @@
       "name": "Custom Resolution Utility (CRU)",
       "publisher": "ToastyX",
       "category": "monitoring-diagnostics",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
-        "type": "proprietary"
+        "type": "unknown"
       },
       "summary": "Windows utility for inspecting and modifying display resolution and refresh-rate information. Modifying display configuration can affect monitor and GPU settings; use with caution.",
-      "tags": ["cru", "display", "resolution", "refresh rate", "monitor", "graphics"],
+      "tags": [
+        "cru",
+        "display",
+        "resolution",
+        "refresh rate",
+        "monitor",
+        "graphics"
+      ],
       "officialUrl": "https://www.monitortests.com/",
       "verifiedAt": "2026-11-17"
     },
@@ -543,7 +823,11 @@
       "name": "TestDisk",
       "publisher": "CGSecurity",
       "category": "monitoring-diagnostics",
-      "operatingSystems": ["windows", "linux", "macos"],
+      "operatingSystems": [
+        "windows",
+        "linux",
+        "macos"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "open-source",
@@ -551,7 +835,14 @@
         "url": "https://www.cgsecurity.org/wiki/TestDisk"
       },
       "summary": "Free, open-source data recovery utility for recovering lost partitions and investigating file-system damage. Can modify partition structures; backup critical data before use.",
-      "tags": ["testdisk", "data recovery", "partition", "file system", "storage", "repair"],
+      "tags": [
+        "testdisk",
+        "data recovery",
+        "partition",
+        "file system",
+        "storage",
+        "repair"
+      ],
       "officialUrl": "https://www.cgsecurity.org/wiki/TestDisk",
       "verifiedAt": "2026-11-17"
     },
@@ -560,7 +851,9 @@
       "name": "Process Monitor",
       "publisher": "Sysinternals (Microsoft)",
       "category": "monitoring-diagnostics",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "proprietary",
@@ -568,7 +861,14 @@
         "url": "https://learn.microsoft.com/en-us/sysinternals/license-terms"
       },
       "summary": "Windows utility for tracing file-system, Registry and process activity in real-time. Advanced troubleshooting tool for understanding system behaviour and diagnosing problems.",
-      "tags": ["process monitor", "procmon", "sysinternals", "tracing", "diagnostics", "monitoring"],
+      "tags": [
+        "process monitor",
+        "procmon",
+        "sysinternals",
+        "tracing",
+        "diagnostics",
+        "monitoring"
+      ],
       "officialUrl": "https://learn.microsoft.com/en-us/sysinternals/downloads/procmon",
       "verifiedAt": "2026-11-17"
     },
@@ -577,7 +877,9 @@
       "name": "OpenHashTab",
       "publisher": "namazso",
       "category": "development-utilities",
-      "operatingSystems": ["windows"],
+      "operatingSystems": [
+        "windows"
+      ],
       "pricingModel": "free",
       "sourceLicense": {
         "type": "open-source",
@@ -585,7 +887,14 @@
         "url": "https://github.com/namazso/OpenHashTab/blob/master/COPYING"
       },
       "summary": "Free, open-source Windows shell extension for calculating and verifying file hashes. Supports MD5, SHA1, SHA256, SHA3 and other hash algorithms.",
-      "tags": ["openhashtab", "hash", "checksum", "file verification", "integrity", "security"],
+      "tags": [
+        "openhashtab",
+        "hash",
+        "checksum",
+        "file verification",
+        "integrity",
+        "security"
+      ],
       "officialUrl": "https://github.com/namazso/OpenHashTab",
       "verifiedAt": "2026-11-17"
     }

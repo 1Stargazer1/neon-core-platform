@@ -36,7 +36,7 @@ const tools = [
     id: "download-time-calculator",
     category: "everyday",
     description: "Estimate download duration from a file size and connection speed you provide.",
-    keywords: "slow game downloads updates Mbps MB/s file size internet estimate windows linux macos",
+    keywords: "slow game downloads updates networking Mbps MB/s file size internet estimate windows linux macos",
     href: "tools/download-time-calculator.html",
   },
   {
@@ -44,7 +44,7 @@ const tools = [
     id: "data-transfer",
     category: "everyday",
     description: "Calculate data volume, transfer time, or required speed from entered values.",
-    keywords: "bandwidth upload download data rate game files network speed",
+    keywords: "bandwidth upload download data rate game files network networking speed",
     href: "tools/data-transfer-calculator.html",
   },
   {
@@ -214,7 +214,7 @@ const categoryLabels = {
   technology: "PC Hardware & Compatibility",
   "displays-performance": "Displays & Performance",
   everyday: "Downloads & Storage",
-  development: "General & Development",
+  development: "General & Data Tools",
 };
 
 const categoryOrder = new Map([
@@ -328,7 +328,7 @@ function createToolCard(tool, index, favoriteIds) {
 
   const status = document.createElement("span");
   status.className = "development-status";
-  status.textContent = tool.href ? "Ready to use" : "In development";
+  status.textContent = tool.href ? "Ready to use" : "Unavailable";
 
   const arrow = document.createElement("span");
   arrow.className = "tool-arrow";

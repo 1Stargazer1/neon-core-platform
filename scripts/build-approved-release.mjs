@@ -1,0 +1,228 @@
+import { createHash } from "node:crypto";
+import { copyFile, lstat, mkdir, readFile, readdir, rm } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const SCRIPT_DIRECTORY = path.dirname(fileURLToPath(import.meta.url));
+export const REPOSITORY_ROOT = path.resolve(SCRIPT_DIRECTORY, "..");
+export const RELEASE_MANIFEST_PATH = path.join(SCRIPT_DIRECTORY, "release-asset-manifest.json");
+export const PRODUCTION_OUTPUT_DIRECTORY = path.join(REPOSITORY_ROOT, ".production");
+
+const EXPECTED_INVENTORY_SHA256 = "97ccbf1d632012e1585b2235963dfcdbe16de925e4fe891ae6dfb27c2095dadd";
+const EXPECTED_CANDIDATE_MANIFEST_SHA256 = "59b192615ca4c3f2aab275ddca580aba00eab62474742bef17d1f707c9e862d3";
+const EXPECTED_FILE_COUNT = 99;
+const EXPECTED_TOTAL_BYTES = 1_611_027;
+
+function sha256(contents) {
+  return createHash("sha256").update(contents).digest("hex");
+}
+
+function isWithin(parent, candidate) {
+  const relative = path.relative(parent, candidate);
+  return relative !== "" &&
+    relative !== ".." &&
+    !relative.startsWith(`..${path.sep}`) &&
+    !path.isAbsolute(relative);
+}
+
+function normalizeAssetPath(assetPath) {
+  if (
+    typeof assetPath !== "string" ||
+    assetPath.length === 0 ||
+    assetPath.includes("\\") ||
+    path.posix.isAbsolute(assetPath) ||
+    path.posix.normalize(assetPath) !== assetPath ||
+    assetPath === ".." ||
+    assetPath.startsWith("../")
+  ) {
+    throw new Error(`Invalid approved release asset path: ${String(assetPath)}`);
+  }
+  return assetPath;
+}
+
+export async function readApprovedReleaseAssets(manifestPath = RELEASE_MANIFEST_PATH) {
+  const contents = await readFile(manifestPath);
+  if (sha256(contents) !== EXPECTED_INVENTORY_SHA256) {
+    throw new Error("Approved release inventory SHA-256 does not match the accepted candidate inventory.");
+  }
+
+  let manifest;
+  try {
+    manifest = JSON.parse(contents.toString("utf8"));
+  } catch (error) {
+    throw new Error(`Malformed approved release inventory JSON: ${error.message}`);
+  }
+
+  if (
+    !manifest ||
+    typeof manifest !== "object" ||
+    Array.isArray(manifest) ||
+    manifest.schemaVersion !== 1 ||
+    manifest.candidateManifestSha256 !== EXPECTED_CANDIDATE_MANIFEST_SHA256 ||
+    manifest.fileCount !== EXPECTED_FILE_COUNT ||
+    manifest.totalBytes !== EXPECTED_TOTAL_BYTES ||
+    !Array.isArray(manifest.files) ||
+    manifest.files.length !== EXPECTED_FILE_COUNT
+  ) {
+    throw new Error("Approved release inventory metadata does not match the accepted candidate.");
+  }
+
+  const assets = manifest.files.map((entry) => {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+      throw new Error("Approved release inventory contains an invalid file entry.");
+    }
+
+    const assetPath = normalizeAssetPath(entry.path);
+    if (
+      !Number.isSafeInteger(entry.bytes) ||
+      entry.bytes < 0 ||
+      typeof entry.sha256 !== "string" ||
+      !/^[a-f0-9]{64}$/.test(entry.sha256)
+    ) {
+      throw new Error(`Invalid size or SHA-256 in approved release inventory: ${assetPath}`);
+    }
+
+    return { path: assetPath, bytes: entry.bytes, sha256: entry.sha256 };
+  });
+
+  if (new Set(assets.map((asset) => asset.path)).size !== EXPECTED_FILE_COUNT) {
+    throw new Error("Approved release inventory contains duplicate paths.");
+  }
+
+  const totalBytes = assets.reduce((total, asset) => total + asset.bytes, 0);
+  if (totalBytes !== EXPECTED_TOTAL_BYTES) {
+    throw new Error(`Approved release inventory totals ${totalBytes} bytes, expected ${EXPECTED_TOTAL_BYTES}.`);
+  }
+
+  return assets.sort((left, right) => left.path.localeCompare(right.path));
+}
+
+async function listFiles(directory, relativeDirectory = "") {
+  const files = [];
+  const entries = await readdir(directory, { withFileTypes: true });
+
+  for (const entry of entries) {
+    const relativePath = relativeDirectory
+      ? `${relativeDirectory}/${entry.name}`
+      : entry.name;
+    const absolutePath = path.join(directory, entry.name);
+
+    if (entry.isDirectory()) {
+      files.push(...await listFiles(absolutePath, relativePath));
+    } else if (entry.isFile()) {
+      files.push(relativePath);
+    } else {
+      throw new Error(`Unexpected non-file in approved release output: ${relativePath}`);
+    }
+  }
+
+  return files.sort();
+}
+
+async function verifyAssetFile(filePath, asset, description) {
+  const stats = await lstat(filePath);
+  if (!stats.isFile()) {
+    throw new Error(`${description} is not a regular file: ${asset.path}`);
+  }
+  if (stats.size !== asset.bytes) {
+    throw new Error(`${description} size mismatch: ${asset.path}`);
+  }
+
+  const contents = await readFile(filePath);
+  if (sha256(contents) !== asset.sha256) {
+    throw new Error(`${description} SHA-256 mismatch: ${asset.path}`);
+  }
+}
+
+export async function validateApprovedReleaseOutput(outputDirectory = PRODUCTION_OUTPUT_DIRECTORY, assets) {
+  const approvedAssets = assets ?? await readApprovedReleaseAssets();
+  const actualFiles = await listFiles(path.resolve(outputDirectory));
+  const expectedFiles = approvedAssets.map((asset) => asset.path).sort();
+
+  if (
+    actualFiles.length !== expectedFiles.length ||
+    actualFiles.some((assetPath, index) => assetPath !== expectedFiles[index])
+  ) {
+    const actualSet = new Set(actualFiles);
+    const expectedSet = new Set(expectedFiles);
+    const missing = expectedFiles.filter((assetPath) => !actualSet.has(assetPath));
+    const unexpected = actualFiles.filter((assetPath) => !expectedSet.has(assetPath));
+    throw new Error(
+      `Approved release output path mismatch. Missing: ${missing.join(", ") || "none"}. ` +
+      `Unexpected: ${unexpected.join(", ") || "none"}.`,
+    );
+  }
+
+  for (const asset of approvedAssets) {
+    await verifyAssetFile(
+      path.join(path.resolve(outputDirectory), ...asset.path.split("/")),
+      asset,
+      "Approved release output",
+    );
+  }
+
+  return actualFiles;
+}
+
+export async function buildApprovedRelease({
+  sourceDirectory = REPOSITORY_ROOT,
+  outputDirectory = PRODUCTION_OUTPUT_DIRECTORY,
+  manifestPath = RELEASE_MANIFEST_PATH,
+} = {}) {
+  const resolvedSource = path.resolve(sourceDirectory);
+  const resolvedOutput = path.resolve(outputDirectory);
+  const resolvedTempDirectory = path.resolve(os.tmpdir());
+
+  if (
+    resolvedOutput === resolvedSource ||
+    isWithin(resolvedSource, resolvedOutput) && resolvedOutput !== PRODUCTION_OUTPUT_DIRECTORY ||
+    isWithin(resolvedOutput, resolvedSource)
+  ) {
+    throw new Error("Approved release output path is not a safe production or test directory.");
+  }
+  if (resolvedOutput !== PRODUCTION_OUTPUT_DIRECTORY && !isWithin(resolvedTempDirectory, resolvedOutput)) {
+    throw new Error("Custom approved release output must be inside the operating system temporary directory.");
+  }
+
+  const approvedAssets = await readApprovedReleaseAssets(manifestPath);
+  for (const asset of approvedAssets) {
+    const sourcePath = path.resolve(resolvedSource, ...asset.path.split("/"));
+    if (!isWithin(resolvedSource, sourcePath)) {
+      throw new Error(`Approved release asset path escapes the source directory: ${asset.path}`);
+    }
+    await verifyAssetFile(sourcePath, asset, "Approved release source");
+  }
+
+  await rm(resolvedOutput, { recursive: true, force: true });
+  await mkdir(resolvedOutput, { recursive: true });
+
+  for (const asset of approvedAssets) {
+    const sourcePath = path.resolve(resolvedSource, ...asset.path.split("/"));
+    const outputPath = path.join(resolvedOutput, ...asset.path.split("/"));
+    await mkdir(path.dirname(outputPath), { recursive: true });
+    await copyFile(sourcePath, outputPath);
+  }
+
+  const files = await validateApprovedReleaseOutput(resolvedOutput, approvedAssets);
+  return {
+    outputDirectory: resolvedOutput,
+    fileCount: files.length,
+    totalBytes: approvedAssets.reduce((total, asset) => total + asset.bytes, 0),
+    files,
+  };
+}
+
+const invokedPath = process.argv[1] ? path.resolve(process.argv[1]) : "";
+if (invokedPath === fileURLToPath(import.meta.url)) {
+  try {
+    const result = await buildApprovedRelease();
+    console.log(
+      `Approved release staged and validated: ${result.fileCount} files, ` +
+      `${result.totalBytes} bytes in ${result.outputDirectory}`,
+    );
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exitCode = 1;
+  }
+}

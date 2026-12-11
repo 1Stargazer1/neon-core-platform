@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 1,
+  "candidateManifestSha256": "59b192615ca4c3f2aab275ddca580aba00eab62474742bef17d1f707c9e862d3",
+  "fileCount": 99,
+  "totalBytes": 1611027,
+  "deploymentInvoked": false,
+  "files": [
+    {
+      "path": "404.html",
+      "bytes": 3476,
+      "sha256": "32e4b83fb87b4a70179857d1f29225c8d1eaa17e3f9387e631ec1dc9801a86d1"
+    },
+    {
+      "path": "assets/icons/apple-touch-icon.png",
+      "bytes": 3866,
+      "sha256": "c6b3cb1cc8bd6f2d80afee6a4d6290f935771e2adbf1cb055ef332137deee1d1"
+    },
+    {
+      "path": "assets/icons/favicon-32.png",
+      "bytes": 809,
+      "sha256": "1dee98e6fca3708d4860c9d1808dfa1e84fd4814d3803ef51b2a685ea034bbee"
+    },
+    {
+      "path": "assets/icons/favicon.svg",
+      "bytes": 505,
+      "sha256": "38aa23ecd1ee877aa2688e8aa24f8e29405d964f8438ba35eb6aa9a9cae451b7"
+    },
+    {
+      "path": "assets/icons/icon-192.png",
+      "bytes": 4246,
+      "sha256": "c17ad9f05358af6dc870320244fbab5f4057de6bd85c8008d15f2759e2c9166c"
+    },
+    {
+      "path": "assets/icons/icon-512.png",
+      "bytes": 12047,
+      "sha256": "f598be0471242c71e156fd810650c85db21934188487fd732a316ed812dd2133"
+    },
+    {
+      "path": "assets/images/social-preview.png",
+      "bytes": 46882,
+      "sha256": "a0b4e0100b76ec0b0a127c5a9a4d3ce201453add6437d66ed3b94cbf889c9e62"
+    },
+    {
+      "path": "contact.html",
+      "bytes": 4916,
+      "sha256": "8350790e180f3ee19ccba944a0124a31997b3a586ac520ae698bd463c698faa8"
+    },
+    {
+      "path": "css/game-compatibility.css",
+      "bytes": 10446,
+      "sha256": "aacfa9553d5a354c2870d0752f31361661b862a8d5b61b819671f94e867ecf98"
+    },
+    {
+      "path": "css/hardware-comparison.css",
+      "bytes": 8647,
+      "sha256": "cd56f472edcdc1c8a9fbb038d5cbd44177020af163d7fbe75b4678b1cd0977a6"
+    },
+    {
+      "path": "css/info-pages.css",
+      "bytes": 1524,
+      "sha256": "b701a87b5acdf36258495239a6936be7cd42402656e560c35eaf45d94c0be680"
+    },
+    {
+      "path": "css/my-rig.css",
+      "bytes": 6818,
+      "sha256": "1672d6cf8b5111bc200588759c6df622bca48c00d8e49c72db9716ca6e5d70f4"
+    },
+    {
+      "path": "css/rig-identity.css",
+      "bytes": 6971,
+      "sha256": "1c67c919521b8e4456173fa71fe3db03acbdd1daf3cf224d25a556eb824b3259"
+    },
+    {
+      "path": "css/software-directory.css",
+      "bytes": 7436,
+      "sha256": "17fdd8e7c95c756fdbc7a2c36ec4b81f32f2fbf1ade48eda9b1e73af83f04a3c"
+    },
+    {
+      "path": "css/style.css",
+      "bytes": 45997,
+      "sha256": "b9d5c0a9c29dce86bc4cc3240ab735c1b1357295dfb45b901e2ec064136ee0fe"
+    },
+    {
+      "path": "css/tool-pages.css",
+      "bytes": 62690,
+      "sha256": "a584f42447ce44be84834a2c31750cc73bc3baf2b795c3cf10df1f57d0f39864"
+    },
+    {
+      "path": "css/upgrade-advisor.css",
+      "bytes": 10238,
+      "sha256": "74dae655b241622048458f8014a77dbbaa0fe18a735b9520a48a13543ce4baaf"
+    },
+    {
+      "path": "data/manual-runtime/cpus.json",
+      "bytes": 46,
+      "sha256": "183e5532b3e79091f6d0e27c251bd3e69338c316ee39b6e38c72e7b64c96ac20"
+    },
+    {
+      "path": "data/manual-runtime/games.json",
+      "bytes": 46,
+      "sha256": "183e5532b3e79091f6d0e27c251bd3e69338c316ee39b6e38c72e7b64c96ac20"
+    },
+    {
+      "path": "data/manual-runtime/gpus.json",
+      "bytes": 46,
+      "sha256": "183e5532b3e79091f6d0e27c251bd3e69338c316ee39b6e38c72e7b64c96ac20"
+    },
+    {
+      "path": "data/manual-runtime/sources.json",
+      "bytes": 46,
+      "sha256": "183e5532b3e79091f6d0e27c251bd3e69338c316ee39b6e38c72e7b64c96ac20"
+    },
+    {
+      "path": "data/software.json",
+      "bytes": 28319,
+      "sha256": "2b68640eeb7c65eebc83beef167af26a032192ef16e51ad962379e5bbb498100"
+    },
+    {
+      "path": "game-compatibility.html",
+      "bytes": 25121,
+      "sha256": "d3236d7567a1c66815e4e1252243e202f4d98ff3be31665d9bb07183f4af7aa9"
+    },
+    {
+      "path": "hardware-comparison.html",
+      "bytes": 13056,
+      "sha256": "06eac53cbb459c1ccc956445b867d19cee21b173103be23ea956ff71d69bdeb4"
+    },
+    {
+      "path": "index.html",
+      "bytes": 12721,
+      "sha256": "953e6264b7573a05b1a5e0114db22a630b71d80ea27dd9e6a5304a6f0d40ad1c"
+    },
+    {
+      "path": "js/catalogue-validation.js",
+      "bytes": 39904,
+      "sha256": "97af38ed5de3e4a9ceadd4d3a67f05df6a79bf4937f3d255f0d0d29266b58278"
+    },
+    {
+      "path": "js/game-compatibility-engine.js",
+      "bytes": 72962,
+      "sha256": "fb9c83d6ba68b0b37e480057abf69edbe4282acf92e062916fcd4a2d1d9546e5"
+    },
+    {
+      "path": "js/game-compatibility-ui.js",
+      "bytes": 31524,
+      "sha256": "de0a77cc045163f81642f729d3941105ac71c601e44df9ae0c706505b20e8557"
+    },
+    {
+      "path": "js/hardware-comparison-ui.js",
+      "bytes": 28494,
+      "sha256": "044e2e9b2e13b919ad6bf52726b7a256e80de68d9f18418a57d57ad78e1cd536"
+    },
+    {
+      "path": "js/hardware-comparison.js",
+      "bytes": 49046,
+      "sha256": "b95824926444e89d62453c2d416b8609f763525ec5d6b4340effdaa397343c92"
+    },
+    {
+      "path": "js/my-rig-ui.js",
+      "bytes": 38768,
+      "sha256": "3e286f588679ba389519c73a3af3838d5880d1c5f556d49efc268737e28d6157"
+    },
+    {
+      "path": "js/my-rig.js",
+      "bytes": 33692,
+      "sha256": "88180e6040d0fd1244c80154180cf38de533e5bc96dccf3162070f63ca0e8d3e"
+    },
+    {
+      "path": "js/platform.js",
+      "bytes": 13520,
+      "sha256": "842e409d6e0a4785478b5f0fd9511dfafd897e9864dcf0d7ca9a20c50bccdafc"
+    },
+    {
+      "path": "js/rig-identity-ui.js",
+      "bytes": 34037,
+      "sha256": "5a4dfdbd1a2f92429f4768a964404e2c87669e5bfb03562ef79a33b68507db29"
+    },
+    {
+      "path": "js/rig-identity.js",
+      "bytes": 19408,
+      "sha256": "d4a57c7d27f551e5df6d9ce849082fb4430af52ccf29abadf6d0ec37942d2e07"
+    },
+    {
+      "path": "js/software-directory.js",
+      "bytes": 19833,
+      "sha256": "fc2e5105669f357d2226fc57472f11ee74996304dd2f9c1db208373383caf98d"
+    },
+    {
+      "path": "js/tool-directory.js",
+      "bytes": 18503,
+      "sha256": "01031d760d2f5dc1d909fc718afaf445318858cafefe54fd130eec3d82bbd742"
+    },
+    {
+      "path": "js/tools/aspect-ratio-calculator.js",
+      "bytes": 6040,
+      "sha256": "a66e0e5f9d73ebdac612ab03bfcbfa764e74039ed50175d43c6c3002ce76108f"
+    },
+    {
+      "path": "js/tools/base64-encoder.js",
+      "bytes": 6506,
+      "sha256": "55a92784b2b02fbf2a30fb9cc3393ede87fcb7e98f3432cd4d712a8f4735139a"
+    },
+    {
+      "path": "js/tools/colour-converter.js",
+      "bytes": 11665,
+      "sha256": "f046e8895eafd04fe10bcc131778959c84cef14a693f5f12e6199706a0b43903"
+    },
+    {
+      "path": "js/tools/cpu-comparison.js",
+      "bytes": 19401,
+      "sha256": "5e47c6d9b148c7e1a64ed4182468556fd77bd3cb39ced6b43338813dbcc0c944"
+    },
+    {
+      "path": "js/tools/data-transfer-calculator.js",
+      "bytes": 10353,
+      "sha256": "faef743138c667f9a11f7caa758ebc7b4b62279a3883d1ad621b4f5295005980"
+    },
+    {
+      "path": "js/tools/date-time-calculator.js",
+      "bytes": 9315,
+      "sha256": "7664752ab2ccaeb18c5aa99dbbe5b171f2360d2967cfa397d084d65ac0eb4f0c"
+    },
+    {
+      "path": "js/tools/dead-pixel-screen-test.js",
+      "bytes": 9371,
+      "sha256": "978e09b9a274310b2194c05f4c427750d8358bd8a1fe16dbb088687455420f11"
+    },
+    {
+      "path": "js/tools/download-time-calculator.js",
+      "bytes": 4548,
+      "sha256": "2ee5576a7c1635a68d167cca4cc3008a2f0b972847bc0d15866d96dcc687647a"
+    },
+    {
+      "path": "js/tools/edpi-calculator.js",
+      "bytes": 6784,
+      "sha256": "4fb18e19d88bd7151592c1cc7178f107f11f3f2881241742c9132a1d514a4501"
+    },
+    {
+      "path": "js/tools/electricity-cost-calculator.js",
+      "bytes": 9180,
+      "sha256": "c02c37705d8881226d9b19958b747c96fa838aef5264970e32961d3a2dae0c69"
+    },
+    {
+      "path": "js/tools/file-checksum-verifier.js",
+      "bytes": 11399,
+      "sha256": "7c1ba299fb08800ead77e6ce5e83eb4a3fb25b5a866abf070a37c7e8cd266cf4"
+    },
+    {
+      "path": "js/tools/gpu-comparison.js",
+      "bytes": 23732,
+      "sha256": "2d2daea85b2aa1fbad45b13bb1327b0e78b3c29bfa33e4140199e5e5a7d8116d"
+    },
+    {
+      "path": "js/tools/hash-generator.js",
+      "bytes": 8293,
+      "sha256": "62f9ff40c757a1720b509de17df13e43fc6fcab2d6ccdd22abbc16b7a1aee7ba"
+    },
+    {
+      "path": "js/tools/json-formatter.js",
+      "bytes": 5918,
+      "sha256": "dc59a2d4ebc4a313277e6a0c3bc6749f2462bb9a328dfd9844e9822eb2b502a3"
+    },
+    {
+      "path": "js/tools/monitor-comparison.js",
+      "bytes": 18085,
+      "sha256": "ee6d23f64f6da10f6effe854f0134c759ffeb53cb1cc87d2d98b0e1e9e251307"
+    },
+    {
+      "path": "js/tools/monitor-size-visualiser.js",
+      "bytes": 11123,
+      "sha256": "bf2574c32558512519246b8d3040602552597381bcad2bd34d64969ee72bf7fa"
+    },
+    {
+      "path": "js/tools/motherboard-ram-compatibility.js",
+      "bytes": 26131,
+      "sha256": "1e09cff808c82763365439ff95dca58ef7bb4ab97fb10895c7689b3f4e10a60c"
+    },
+    {
+      "path": "js/tools/mouse-sensitivity-converter.js",
+      "bytes": 8681,
+      "sha256": "2f11894f9fd643a64649395e93671ab781a35076d247adb9139c4cc3a4104113"
+    },
+    {
+      "path": "js/tools/password-generator.js",
+      "bytes": 13444,
+      "sha256": "ad241aab7a3d00aa626abb55fef711362d5f0e641a3987364b8f972e0d51e27c"
+    },
+    {
+      "path": "js/tools/pc-bottleneck-explainer.js",
+      "bytes": 27509,
+      "sha256": "ec77dbe07e75c7278ccdf5dc6cbcdd1e365d829648c094900b42b824b2a482d4"
+    },
+    {
+      "path": "js/tools/ppi-calculator.js",
+      "bytes": 5495,
+      "sha256": "72e3f00c590bd383642a7380bc1f181f60832a5f020fbdb3e1f43ca84ffd3c98"
+    },
+    {
+      "path": "js/tools/psu-wattage-estimator.js",
+      "bytes": 13486,
+      "sha256": "da20170c1567b2226cff25f0f1185f6fe8422f47c747992f22fb10851baafec4"
+    },
+    {
+      "path": "js/tools/qr-code-generator.js",
+      "bytes": 17143,
+      "sha256": "224ae224129764a456d58f2bb0268c81d97cca9e2ee1c8249edfc5d51a25ca13"
+    },
+    {
+      "path": "js/tools/refresh-rate-calculator.js",
+      "bytes": 2807,
+      "sha256": "4ed1b1827065c23315d25bfae2c654a04e8e79872eae05d909a916dea741a58a"
+    },
+    {
+      "path": "js/tools/storage-converter.js",
+      "bytes": 4074,
+      "sha256": "ee2f599d3a0aba019ca0cfc96f3c3ea48b446e5bcb3dbdec40a4500942317052"
+    },
+    {
+      "path": "js/tools/text-analyzer.js",
+      "bytes": 4584,
+      "sha256": "4581e9c21f7d8b4136aa8eaea4f8ebdd8324bcf1b1eaea8e647f662e84420ae5"
+    },
+    {
+      "path": "js/upgrade-advisor-ui.js",
+      "bytes": 41251,
+      "sha256": "e818a015f75641a99c09be830e8af5cfbe16af71b50efb74ebd9a095717b97c9"
+    },
+    {
+      "path": "js/upgrade-advisor.js",
+      "bytes": 39290,
+      "sha256": "682d23069fa5841223cf10f1b6feeb743d44f7e239894c28be25e4676846569a"
+    },
+    {
+      "path": "my-rig.html",
+      "bytes": 19093,
+      "sha256": "186b6f57aa9e2e7a0a700f794aef37de53fce5c2f038c000201376d36284380a"
+    },
+    {
+      "path": "pricing.html",
+      "bytes": 4172,
+      "sha256": "184778450f5ecf7a3250348c4656b194dcbc133433a5efb92e3af42505d45a18"
+    },
+    {
+      "path": "privacy.html",
+      "bytes": 7656,
+      "sha256": "011667f625924d23802860ba5c20cf638bda41739154d08abfc34d66a725cd79"
+    },
+    {
+      "path": "rig-identity.html",
+      "bytes": 18499,
+      "sha256": "51c1a27d042c6898cb23b2e5b33ad63540a06ccac5f216a1f41911422e58e2ea"
+    },
+    {
+      "path": "robots.txt",
+      "bytes": 73,
+      "sha256": "ee97aa661991267bd56cf11ae1760bee19403b22ebc8f52e1d95b61b81c718fe"
+    },
+    {
+      "path": "sitemap.xml",
+      "bytes": 2675,
+      "sha256": "984ec0202917aafbf552e06a6fd05506a8de09a702b4a15f9c3c8297bad19226"
+    },
+    {
+      "path": "software.html",
+      "bytes": 10146,
+      "sha256": "940b5625f2f08fae3dba3126a999dc7ff6765f62edbff4ab9af9cb1ec4227469"
+    },
+    {
+      "path": "tools/aspect-ratio-calculator.html",
+      "bytes": 9495,
+      "sha256": "02df3f76c75402d59a6109a4fc333f37386bbef7dd39f1981d104f9c7c29bf8f"
+    },
+    {
+      "path": "tools/base64-encoder.html",
+      "bytes": 7304,
+      "sha256": "adffa9333a233f2ac638ac18ddb816cb8d0dacd27eebe3f41dd373bef1e23fc4"
+    },
+    {
+      "path": "tools/colour-converter.html",
+      "bytes": 10041,
+      "sha256": "5c70d19825f829b8cb437991d90b4f358266486d4374921f93532edd7fcb3474"
+    },
+    {
+      "path": "tools/cpu-comparison.html",
+      "bytes": 32663,
+      "sha256": "5bedfb77ed437396b4db5f0b4ca2105a4cfdcd6145ba38eb22239a5c72542d97"
+    },
+    {
+      "path": "tools/data-transfer-calculator.html",
+      "bytes": 15798,
+      "sha256": "b89f35912accb10632443db4a63ea8a67b14deaea62a84d5e3d10497438a1d3c"
+    },
+    {
+      "path": "tools/date-time-calculator.html",
+      "bytes": 11521,
+      "sha256": "fd04e51550a62a1ee0b7bc78b7baa3f7af9df20032d8c48feb2a8bfa9462755d"
+    },
+    {
+      "path": "tools/dead-pixel-screen-test.html",
+      "bytes": 9410,
+      "sha256": "75641c1e3e71979583544d8315a4b96db98cee8a55fea4a63fabee9b53645a2c"
+    },
+    {
+      "path": "tools/download-time-calculator.html",
+      "bytes": 8312,
+      "sha256": "1a3706b200e066049387d1bc909ea9ada7e5f531712c47aecb6e68700f75c8cb"
+    },
+    {
+      "path": "tools/edpi-calculator.html",
+      "bytes": 10828,
+      "sha256": "67b75be76e7186843f8fc9903e118eae842baa71e45b3363f5ac9354793cad27"
+    },
+    {
+      "path": "tools/electricity-cost-calculator.html",
+      "bytes": 11046,
+      "sha256": "0cddcb50f87761a76b79af04e8c554d5e19bbe3673fc68b7228a8f6ce7577a32"
+    },
+    {
+      "path": "tools/file-checksum-verifier.html",
+      "bytes": 10316,
+      "sha256": "70e344323d1a14118d3824260e661f7109241e01caa891b8afc13da550e9d971"
+    },
+    {
+      "path": "tools/gpu-comparison.html",
+      "bytes": 39023,
+      "sha256": "6c8cd63505597cbd79468d900859c362e7a3b8644b5d72dede8def1bca5c21bb"
+    },
+    {
+      "path": "tools/hash-generator.html",
+      "bytes": 10992,
+      "sha256": "71a9e9bcc0cc6f893ebfb4125383b2980be8b5d4bb0db47ff60c94e7affb2061"
+    },
+    {
+      "path": "tools/json-formatter.html",
+      "bytes": 8097,
+      "sha256": "7a2ed9343877a1604594adc2a0325812578f2102ff56a25ea207a3b3e9387956"
+    },
+    {
+      "path": "tools/monitor-comparison.html",
+      "bytes": 31877,
+      "sha256": "f98976166fd6538c61e0fb8b654f017b7a2259b503bf57795628778d04d94191"
+    },
+    {
+      "path": "tools/monitor-size-visualiser.html",
+      "bytes": 19132,
+      "sha256": "1e8167e96ae9a66a7f717eb1d35b51ee4654a8fa45080dc1cb70b0de2c16b44c"
+    },
+    {
+      "path": "tools/motherboard-ram-compatibility.html",
+      "bytes": 29618,
+      "sha256": "1451ebbcd57cf40c1f9e1d3cc7fae2fd0fccb4addabb9c5edca4cdbeb995b7cb"
+    },
+    {
+      "path": "tools/mouse-sensitivity-converter.html",
+      "bytes": 13716,
+      "sha256": "c90a7cbf4045c0aa1acbf12988c44bbc3b6b67922bc4fb1d257516da99cb079f"
+    },
+    {
+      "path": "tools/password-generator.html",
+      "bytes": 12648,
+      "sha256": "298587db8bf5184f79004bf255e94b5978d1e7c573fc39e39f814cda2926e778"
+    },
+    {
+      "path": "tools/pc-bottleneck-explainer.html",
+      "bytes": 31437,
+      "sha256": "93cea2ee9d9f7f7510ecf5832236c152f89504281bc5e56eb700aff8b40805a5"
+    },
+    {
+      "path": "tools/ppi-calculator.html",
+      "bytes": 9057,
+      "sha256": "ca07365c15ebfcba681b960f3111c83f68f7c9c8592cd4e5a10dfb9b0b3eb322"
+    },
+    {
+      "path": "tools/psu-wattage-estimator.html",
+      "bytes": 26761,
+      "sha256": "5ddf5db558eb50bf8feddfeeeae94c70f7c97c7aa4fcbd506d596077e0a9b0cb"
+    },
+    {
+      "path": "tools/qr-code-generator.html",
+      "bytes": 14123,
+      "sha256": "6ee79a585a21c2bd48928a746aef157b1d55ed6d0d4db467c9f9b199d805a95a"
+    },
+    {
+      "path": "tools/refresh-rate-calculator.html",
+      "bytes": 7666,
+      "sha256": "9c8544a8af84364c301fcf9ab5385f72a32f72ac18ae4db6dd60d6102c8fb116"
+    },
+    {
+      "path": "tools/storage-converter.html",
+      "bytes": 8878,
+      "sha256": "dfb8ede9d2ef52c450404858d339f8bdc12865e3d4d5a911206e64eaff55120d"
+    },
+    {
+      "path": "tools/text-analyzer.html",
+      "bytes": 8150,
+      "sha256": "409aa962e8dbc6bc8808be7d391133542a7c21f27dd957bb7667e85d4fc250a5"
+    },
+    {
+      "path": "upgrade-advisor.html",
+      "bytes": 48590,
+      "sha256": "a43b29f165e1113b9325d6ddec91d7a93232fc8fb268524ce191ec8b996f0506"
+    }
+  ]
+}

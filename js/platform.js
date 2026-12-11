@@ -39,7 +39,7 @@ function applyTheme() {
   });
 
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  if (themeColor) themeColor.content = preferences.theme === "dark" ? "#080b12" : "#edf5f7";
+  if (themeColor) themeColor.content = preferences.theme === "dark" ? "#0b0c0e" : "#f2f1eb";
 }
 
 function savePreferences(changes) {
@@ -137,8 +137,6 @@ const currentPath = window.location.pathname.toLowerCase();
 const currentHash = window.location.hash;
 const isToolPage = Boolean(document.body.dataset.toolId);
 const isHomePage = !isToolPage && (currentPath === "/" || currentPath.endsWith("/") || currentPath.endsWith("/index.html"));
-const isSoftwarePage = /\/software(?:\.html)?\/?$/.test(currentPath);
-const isPricingPage = /\/pricing(?:\.html)?\/?$/.test(currentPath);
 const isContactPage = /\/contact(?:\.html)?\/?$/.test(currentPath);
 const isPrivacyPage = /\/privacy(?:\.html)?\/?$/.test(currentPath);
 const header = document.querySelector(".site-header");
@@ -173,31 +171,32 @@ if (headerInner) {
   navigation.id = navigation.id || "main-nav";
   navigation.setAttribute("aria-label", "Primary navigation");
 
-  const toolsLink = createNavigationLink(
-    "Tools",
-    "/#tools",
-    isToolPage || (isHomePage && currentHash === "#tools") ? "location" : null,
-  );
-  const softwareLink = createNavigationLink("Software Directory", "/software", isSoftwarePage ? "page" : null);
-  const aboutLink = createNavigationLink(
-    "About",
-    "/#about",
-    isHomePage && currentHash === "#about" ? "location" : null,
-  );
-  navigation.replaceChildren(toolsLink, softwareLink, aboutLink);
+  if (!navigation.hasAttribute("data-preserve-navigation")) {
+    const toolsLink = createNavigationLink(
+      "Tools",
+      "/#tools",
+      isToolPage || (isHomePage && currentHash === "#tools") ? "location" : null,
+    );
+    const aboutLink = createNavigationLink(
+      "About",
+      "/#about",
+      isHomePage && currentHash === "#about" ? "location" : null,
+    );
+    navigation.replaceChildren(toolsLink, aboutLink);
 
-  if (!headerAction) {
-    headerAction = document.createElement("a");
+    if (!headerAction) {
+      headerAction = document.createElement("a");
+      headerAction.className = "header-action";
+      headerInner.append(headerAction);
+    }
     headerAction.className = "header-action";
-    headerInner.append(headerAction);
+    headerAction.href = "/#tools";
+    headerAction.setAttribute("aria-label", "Browse tools");
+    const actionLabel = document.createElement("span");
+    actionLabel.setAttribute("aria-hidden", "true");
+    actionLabel.textContent = "↘";
+    headerAction.replaceChildren(document.createTextNode("Browse tools "), actionLabel);
   }
-  headerAction.className = "header-action";
-  headerAction.href = "/#tools";
-  headerAction.setAttribute("aria-label", "Browse tools");
-  const actionLabel = document.createElement("span");
-  actionLabel.setAttribute("aria-hidden", "true");
-  actionLabel.textContent = "↘";
-  headerAction.replaceChildren(document.createTextNode("Browse tools "), actionLabel);
 
   let controls = headerInner.querySelector("[data-platform-controls]");
   if (!controls) {
@@ -275,11 +274,9 @@ if (footer) {
   footerNavigation.setAttribute("aria-label", "Footer navigation");
   footerNavigation.replaceChildren(
     createFooterLink("Tools", "/#tools", isToolPage ? "location" : null),
-    createFooterLink("Software Directory", "/software", isSoftwarePage ? "page" : null),
     createFooterLink("About", "/#about", isHomePage && currentHash === "#about" ? "location" : null),
-    createFooterLink("Contact", "/contact.html", isContactPage ? "page" : null),
-    createFooterLink("Privacy", "/privacy.html", isPrivacyPage ? "page" : null),
-    createFooterLink("Pricing", "/pricing.html", isPricingPage ? "page" : null),
+    createFooterLink("Contact", "/contact", isContactPage ? "page" : null),
+    createFooterLink("Privacy", "/privacy", isPrivacyPage ? "page" : null),
   );
 
   if (!footerInner.querySelector(".back-to-top")) {
@@ -329,15 +326,23 @@ navigationToggle?.addEventListener("click", () => {
   setNavigationOpen(navigationToggle.getAttribute("aria-expanded") !== "true");
 });
 
-navigation?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => setNavigationOpen(false));
+navigation?.addEventListener("click", (event) => {
+  if (event.target instanceof Element && event.target.closest("a")) {
+    setNavigationOpen(false);
+  }
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && navigationToggle?.getAttribute("aria-expanded") === "true") {
-    setNavigationOpen(false);
-    navigationToggle.focus();
+  if (event.key !== "Escape") return;
+  const openDropdown = navigation?.querySelector("details[open]");
+  if (openDropdown) {
+    openDropdown.open = false;
+    openDropdown.querySelector("summary")?.focus();
+    return;
   }
+  if (navigationToggle?.getAttribute("aria-expanded") !== "true") return;
+  setNavigationOpen(false);
+  navigationToggle.focus();
 });
 
 window.addEventListener("resize", () => {

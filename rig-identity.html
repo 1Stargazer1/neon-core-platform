@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080b12">
+    <meta name="description" content="Create a customizable PC identity card from a local profile or details you enter, then export a PNG in your browser.">
+    <title>Rig Identity | NEON//CORE</title>
+    <link rel="canonical" href="https://neoncoretools.com/rig-identity">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NEON//CORE">
+    <meta property="og:title" content="Rig Identity | NEON//CORE">
+    <meta property="og:description" content="Create a customizable PC identity card from a local profile or details you enter, then export a PNG in your browser.">
+    <meta property="og:url" content="https://neoncoretools.com/rig-identity">
+    <meta property="og:image" content="https://neoncoretools.com/assets/images/social-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="NEON//CORE: digital tools for gaming, technology, and everyday life">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rig Identity | NEON//CORE">
+    <meta name="twitter:description" content="Create a customizable PC identity card from a local profile or details you enter, then export a PNG in your browser.">
+    <meta name="twitter:image" content="https://neoncoretools.com/assets/images/social-preview.png">
+    <meta name="twitter:image:alt" content="NEON//CORE: digital tools for gaming, technology, and everyday life">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/rig-identity.css">
+    <script src="js/platform.js" defer></script>
+    <script src="js/catalogue-validation.js" defer></script>
+    <script src="js/hardware-comparison.js" defer></script>
+    <script src="js/my-rig.js" defer></script>
+    <script src="js/rig-identity.js" defer></script>
+    <script src="js/rig-identity-ui.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a class="brand" href="index.html#top" aria-label="NEON Core home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>NEON<span class="brand-divider">//</span>CORE</span>
+        </a>
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="/#tools">Tools</a>
+          <a class="nav-link" href="/#about">About</a>
+        </nav>
+        <a class="header-action" href="/my-rig">My Rig <span aria-hidden="true">↘</span></a>
+      </div>
+    </header>
+
+    <main class="rig-identity-main" id="main-content">
+      <div class="rig-identity-shell">
+        <header class="rig-identity-intro">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> SETUP / RIG IDENTITY</p>
+          <h1>Your setup, <span class="accent-text">your identity.</span></h1>
+          <p>Make a playful, shareable card from a saved or temporary configuration. Archetypes reflect choices you select, not hardware value, benchmark results, or a technical rating.</p>
+        </header>
+
+        <aside class="rig-identity-notice" aria-label="Feature limitations and privacy">
+          <span class="mono-label">LOCAL CARD — MANUAL DETAILS</span>
+          <p>Edits stay on this page. My Rig profiles are read locally and are never changed here. The card and PNG are generated in your browser; no image upload is used. Only details shown on the card are included in the export.</p>
+        </aside>
+
+        <section class="rig-identity-workspace" id="identity-workspace" aria-labelledby="identity-workspace-title" aria-busy="true">
+          <h2 id="identity-workspace-title">Create an identity card</h2>
+          <p class="rig-identity-workspace-intro">The live card is shown first. Adjust its appearance and details with your preferences below.</p>
+          <p class="rig-identity-status" id="identity-status" role="status" aria-live="polite" aria-atomic="true">Preparing your identity card.</p>
+          <div class="rig-identity-error" id="identity-error" role="alert" hidden></div>
+
+          <section class="rig-identity-preview-section" aria-labelledby="identity-preview-title">
+            <div class="rig-identity-preview-heading">
+              <div>
+                <p class="mono-label">LIVE PREVIEW</p>
+                <h2 id="identity-preview-title">Your identity card</h2>
+                <p id="identity-classification" role="status" aria-live="polite"></p>
+              </div>
+              <fieldset class="rig-identity-layout">
+                <legend class="mono-label">CARD LAYOUT</legend>
+                <label><input type="radio" name="identity-layout" value="square" checked> Square</label>
+                <label><input type="radio" name="identity-layout" value="landscape"> Landscape</label>
+              </fieldset>
+            </div>
+            <div class="rig-identity-card-frame" id="identity-card-frame">
+              <svg id="identity-card" class="rig-identity-card" role="img" aria-labelledby="identity-card-title identity-card-description"></svg>
+            </div>
+            <div class="rig-identity-export-actions">
+              <button class="button button-primary" id="identity-export" type="button">Export card as PNG</button>
+              <p id="identity-export-status" role="status" aria-live="polite" aria-atomic="true">PNG export is created locally. No data is uploaded.</p>
+            </div>
+          </section>
+
+          <section class="rig-identity-profile surface-panel" aria-labelledby="identity-profile-title">
+            <div>
+              <h3 id="identity-profile-title">Load from My Rig (optional)</h3>
+              <p>Loading copies profile information into this card. The profile name is never used as your public nickname.</p>
+            </div>
+            <div class="rig-identity-profile-grid">
+              <label class="rig-identity-field" for="identity-profile">
+                <span class="mono-label">SAVED PROFILE</span>
+                <select class="form-control" id="identity-profile" disabled><option value="">No profiles available</option></select>
+              </label>
+              <label class="rig-identity-field" for="identity-profile-gpu">
+                <span class="mono-label">GRAPHICS DEVICE</span>
+                <select class="form-control" id="identity-profile-gpu" disabled><option value="">No graphics device selected</option></select>
+              </label>
+              <button class="button button-secondary" id="identity-profile-load" type="button" disabled>Load profile values</button>
+            </div>
+            <p class="rig-identity-profile-status" id="identity-profile-status" role="status" aria-live="polite"></p>
+          </section>
+
+          <form class="rig-identity-form surface-panel" id="identity-form">
+            <fieldset class="rig-identity-section" id="identity-configuration">
+              <legend>Current or temporary configuration</legend>
+              <p class="rig-identity-help">Choose the device and optional hardware details shown on the card. Manual labels are user-entered and blank values stay unknown.</p>
+              <div class="rig-identity-grid">
+                <label class="rig-identity-field" for="identity-device-category">
+                  <span class="mono-label">DEVICE CATEGORY</span>
+                  <select class="form-control" id="identity-device-category">
+                    <option value="unknown">Unknown</option><option value="desktop">Desktop</option>
+                    <option value="laptop">Laptop</option><option value="handheld">Handheld</option><option value="mac">Mac</option>
+                  </select>
+                </label>
+                <label class="rig-identity-field" for="identity-os">
+                  <span class="mono-label">OPERATING SYSTEM</span>
+                  <select class="form-control" id="identity-os">
+                    <option value="unknown">Unknown / not selected</option><option value="windows">Windows</option>
+                    <option value="linux">Linux</option><option value="macos">macOS</option>
+                    <option value="steam-deck">Steam Deck</option><option value="other">Other</option>
+                  </select>
+                </label>
+                <label class="rig-identity-field" for="identity-os-version">
+                  <span class="mono-label">VERSION (OPTIONAL)</span>
+                  <input class="form-control" id="identity-os-version" maxlength="120" placeholder="Optional version">
+                </label>
+                <label class="rig-identity-field" for="identity-cpu" hidden>
+                  <span class="mono-label">CPU — LOCAL CATALOGUE MATCH</span>
+                  <select class="form-control" id="identity-cpu"><option value="">Not selected</option></select>
+                </label>
+                <label class="rig-identity-field" for="identity-cpu-manual">
+                  <span class="mono-label">CPU LABEL (OPTIONAL)</span>
+                  <input class="form-control" id="identity-cpu-manual" maxlength="120" placeholder="User-entered label">
+                </label>
+                <label class="rig-identity-field" for="identity-gpu" hidden>
+                  <span class="mono-label">GPU — LOCAL CATALOGUE MATCH</span>
+                  <select class="form-control" id="identity-gpu"><option value="">Not selected</option></select>
+                </label>
+                <label class="rig-identity-field" for="identity-gpu-manual">
+                  <span class="mono-label">GPU LABEL (OPTIONAL)</span>
+                  <input class="form-control" id="identity-gpu-manual" maxlength="120" placeholder="User-entered label">
+                </label>
+                <label class="rig-identity-field" for="identity-memory">
+                  <span class="mono-label">MEMORY (GB)</span>
+                  <input class="form-control" id="identity-memory" type="number" min="0" step="any" inputmode="decimal">
+                </label>
+                <label class="rig-identity-field" for="identity-memory-type">
+                  <span class="mono-label">MEMORY TYPE</span>
+                  <select class="form-control" id="identity-memory-type">
+                    <option value="unknown">Unknown</option><option>DDR3</option><option>DDR4</option>
+                    <option>DDR5</option><option>LPDDR4</option><option>LPDDR5</option><option>LPDDR5X</option><option>unified</option><option>other</option>
+                  </select>
+                </label>
+                <label class="rig-identity-field" for="identity-storage-count">
+                  <span class="mono-label">STORAGE DEVICES (TEMPORARY)</span>
+                  <input class="form-control" id="identity-storage-count" type="number" min="0" max="16" step="1" value="0" inputmode="numeric">
+                </label>
+                <label class="rig-identity-field" for="identity-storage-type">
+                  <span class="mono-label">STORAGE TECHNOLOGY</span>
+                  <select class="form-control" id="identity-storage-type">
+                    <option value="unknown">Unknown</option><option value="ssd">SSD</option>
+                    <option value="nvme">NVMe</option><option value="hdd">HDD</option><option value="emmc">eMMC</option><option value="other">Other</option>
+                  </select>
+                </label>
+                <label class="rig-identity-field" for="identity-display-width">
+                  <span class="mono-label">DISPLAY WIDTH (PX)</span>
+                  <input class="form-control" id="identity-display-width" type="number" min="0" step="1" inputmode="numeric">
+                </label>
+                <label class="rig-identity-field" for="identity-display-height">
+                  <span class="mono-label">DISPLAY HEIGHT (PX)</span>
+                  <input class="form-control" id="identity-display-height" type="number" min="0" step="1" inputmode="numeric">
+                </label>
+                <label class="rig-identity-field" for="identity-refresh">
+                  <span class="mono-label">REFRESH RATE (HZ)</span>
+                  <input class="form-control" id="identity-refresh" type="number" min="0" step="any" inputmode="decimal">
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="rig-identity-section" id="identity-preferences">
+              <legend>What do you enjoy? (optional)</legend>
+              <p class="rig-identity-help">Preferences can suggest an archetype; they are entertainment choices, not hardware capability measurements.</p>
+              <div class="rig-identity-preferences">
+                <label><input type="checkbox" name="identity-preference" value="highFrameRates"> High frame rates</label>
+                <label><input type="checkbox" name="identity-preference" value="visualFidelity"> Visual fidelity</label>
+                <label><input type="checkbox" name="identity-preference" value="affordability"> Affordability</label>
+                <label><input type="checkbox" name="identity-preference" value="portability"> Portability</label>
+                <label><input type="checkbox" name="identity-preference" value="customisation"> Customisation</label>
+                <label><input type="checkbox" name="identity-preference" value="retroGaming"> Retro gaming</label>
+                <label><input type="checkbox" name="identity-preference" value="quietOperation"> Quiet operation</label>
+                <label><input type="checkbox" name="identity-preference" value="powerEfficiency"> Power efficiency</label>
+                <label><input type="checkbox" name="identity-preference" value="generalVersatility"> General versatility</label>
+                <label><input type="checkbox" name="identity-preference" value="multiPlatform"> Playing across platforms</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="rig-identity-section" id="identity-customisation">
+              <legend>Card identity and visibility</legend>
+              <p class="rig-identity-help">Set a public nickname and optionally override the suggested archetypes.</p>
+              <div class="rig-identity-grid">
+                <label class="rig-identity-field" for="identity-nickname">
+                  <span class="mono-label">PUBLIC NICKNAME</span>
+                  <input class="form-control" id="identity-nickname" maxlength="32" autocomplete="off" placeholder="Your chosen nickname">
+                </label>
+                <label class="rig-identity-field" for="identity-primary">
+                  <span class="mono-label">PRIMARY ARCHETYPE</span>
+                  <select class="form-control" id="identity-primary"><option value="auto">Suggest from my choices</option></select>
+                </label>
+                <label class="rig-identity-field" for="identity-secondary">
+                  <span class="mono-label">SECONDARY ARCHETYPE</span>
+                  <select class="form-control" id="identity-secondary">
+                    <option value="auto">Suggest from my choices</option><option value="none">None</option>
+                  </select>
+                </label>
+              </div>
+              <fieldset class="rig-identity-visibility">
+                <legend>Show on the card</legend>
+                <p class="rig-identity-help">Choose which details and optional identity labels appear on the exported card. Private profile metadata is never included.</p>
+                <div class="rig-identity-preferences">
+                  <label><input type="checkbox" name="identity-visible" value="cpu"> CPU</label>
+                  <label><input type="checkbox" name="identity-visible" value="gpu"> GPU</label>
+                  <label><input type="checkbox" name="identity-visible" value="ram"> RAM</label>
+                  <label><input type="checkbox" name="identity-visible" value="storage"> Storage</label>
+                  <label><input type="checkbox" name="identity-visible" value="operatingSystem"> Operating system</label>
+                  <label><input type="checkbox" name="identity-visible" value="display"> Display</label>
+                  <label><input type="checkbox" name="identity-visible" value="labels"> Identity labels</label>
+                </div>
+              </fieldset>
+            </fieldset>
+
+            <details class="rig-identity-rules">
+              <summary>How archetypes and identity labels are chosen</summary>
+              <p>Automatic archetypes use only your selected preferences, device category, and operating system. Hardware price, age, specifications, and performance never affect a classification. A clear suggestion needs at least two rule points; otherwise you can choose any archetype yourself.</p>
+              <div id="identity-rules-list"></div>
+            </details>
+          </form>
+
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner section-shell">
+        <a class="brand footer-brand" href="/#top" aria-label="NEON Core home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>NEON<span class="brand-divider">//</span>CORE</span>
+        </a>
+        <p>Gaming tools and setup resources.</p>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a>
+        </nav>
+        <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        <span class="footer-copyright">© <span id="current-year">2026</span> NEON//CORE</span>
+      </div>
+    </footer>
+  </body>
+</html>

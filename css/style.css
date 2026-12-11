@@ -137,6 +137,14 @@
   transition: border-color var(--motion-fast) var(--ease-ui), box-shadow var(--motion-fast) var(--ease-ui);
 }
 
+.form-control:not(:disabled) {
+  border-color: #707579;
+}
+
+:root[data-theme="light"] .form-control:not(:disabled):not(:focus-visible) {
+  border-color: var(--color-border-strong);
+}
+
 .input-shell:focus-within,
 .form-control:focus-visible {
   border-color: var(--color-primary);
@@ -1832,202 +1840,211 @@ h2 {
 
 .gaming-hero {
   min-height: 0;
-  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
-  gap: clamp(32px, 6vw, 76px);
-  padding-block: 42px 38px;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: clamp(76px, 11vh, 124px) 96px;
 }
 
 .gaming-hero .hero-copy {
+  max-width: 850px;
   padding-block: 0;
 }
 
 .gaming-hero .eyebrow {
-  margin-bottom: 19px;
+  margin-bottom: 20px;
 }
 
 .gaming-hero h1 {
-  max-width: 720px;
-  margin-bottom: 18px;
-  font-size: clamp(2.5rem, 5.2vw, 4.5rem);
-  line-height: 1.03;
+  max-width: 820px;
+  margin-bottom: 22px;
+  font-size: clamp(2.75rem, 6.6vw, 5.25rem);
+  line-height: 1.04;
 }
 
 .gaming-hero .hero-description {
-  max-width: 650px;
-  margin-bottom: 21px;
-  font-size: clamp(14px, 1.3vw, 16px);
+  max-width: 620px;
+  margin-bottom: 24px;
+  font-size: 16px;
   line-height: 1.7;
 }
 
 .gaming-hero .hero-actions {
-  gap: 14px 20px;
+  gap: 12px 20px;
 }
 
-.gaming-hero .hero-note {
-  max-width: 540px;
-  margin: 20px 0 0;
-  color: var(--color-text-muted);
-  line-height: 1.6;
+.home-directory .section-heading {
+  margin-bottom: 23px;
+  display: block;
 }
 
-.platform-panel {
-  align-self: center;
-  padding: 22px;
+.home-directory .section-intro {
+  max-width: 640px;
+  margin: 12px 0 0;
 }
 
-.platform-panel-copy {
-  margin: 16px 0 12px;
+.home-about {
+  background: var(--color-bg);
+}
+
+.home-about-inner {
+  display: block;
+  padding-block: 64px 72px;
+}
+
+.home-about .about-copy {
+  max-width: 760px;
+}
+
+.home-about .about-copy .eyebrow {
+  margin-bottom: 14px;
+}
+
+.home-about .about-copy h2 {
+  margin-bottom: 12px;
+}
+
+.home-about .about-copy > p:not(.eyebrow) {
+  max-width: 640px;
+  margin-bottom: 0;
   color: var(--color-text-secondary);
-  font-size: 13px;
 }
 
-.platform-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin: 0;
-  padding: 0;
+.nav-group {
+  position: relative;
+}
+
+.nav-group > summary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
   list-style: none;
 }
 
-.platform-list li {
-  min-height: 38px;
-  padding: 8px 10px;
-  border: var(--border-default);
-  color: var(--color-text);
-  font-size: 12px;
+.nav-group > summary::-webkit-details-marker {
+  display: none;
 }
 
-.available-tools {
-  display: grid;
-  gap: 0;
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid var(--color-border);
-}
-
-.available-tools .mono-label {
-  margin-bottom: 5px;
+.nav-group > summary::after {
   color: var(--color-text-muted);
-}
-
-.available-tools a {
-  display: flex;
-  min-height: 40px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  border-bottom: 1px solid var(--color-border);
-  color: var(--color-text-secondary);
+  content: "+";
+  font-family: var(--font-mono);
   font-size: 12px;
-  transition: color var(--motion-fast) var(--ease-ui);
 }
 
-.available-tools a:last-child {
-  border-bottom: 0;
+.nav-group[open] > summary::after {
+  content: "-";
 }
 
-.available-tools a span {
-  color: var(--color-primary);
+.nav-group > summary:focus-visible {
+  outline: 2px solid var(--color-positive);
+  outline-offset: 4px;
 }
 
-.available-tools a:hover {
-  color: var(--color-primary);
-}
-
-.platform-roadmap {
-  padding-block: 14px 26px;
-}
-
-.roadmap-heading h2 {
-  max-width: 760px;
-  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
-}
-
-.platform-roadmap-grid {
+.nav-submenu {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 4px);
+  left: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 18px;
+  min-width: 220px;
+  padding: 7px;
+  border: var(--border-default);
+  background: var(--panel-background);
+  box-shadow: var(--shadow-panel);
 }
 
-.roadmap-card {
-  min-height: 132px;
-  padding: 15px;
+.nav-submenu a {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  padding: 8px 10px;
+  color: var(--color-text-secondary);
+}
+
+.nav-submenu a:hover,
+.nav-submenu a[aria-current="page"] {
+  color: var(--color-primary);
+  background: rgba(var(--rgb-cyan), 0.05);
+}
+
+.nav-submenu a:focus-visible {
+  outline: 2px solid var(--color-positive);
+  outline-offset: -2px;
+}
+
+.development-home-hero {
+  padding-bottom: 64px;
+}
+
+.development-preview-notice {
+  margin-bottom: 32px;
+  padding: 16px 18px;
   border: var(--border-default);
-  border-inline-start: 2px solid var(--color-accent);
+  border-left: 2px solid var(--color-secondary);
+  color: var(--color-text-secondary);
   background: var(--card-background);
 }
 
-.roadmap-card .mono-label {
-  color: var(--color-text-muted);
-  font-size: 9px;
+.development-preview-notice p {
+  max-width: 900px;
+  margin: 0;
 }
 
-.roadmap-card h3 {
-  margin: 8px 0 4px;
+.development-preview-notice strong {
   color: var(--color-text);
-  font-size: 16px;
-  font-weight: 600;
 }
 
-.roadmap-card p {
+.development-actions,
+.development-existing {
+  padding-block: 34px 52px;
+}
+
+.development-section-heading {
+  max-width: 720px;
+  margin-bottom: 18px;
+}
+
+.development-section-heading h2 {
+  margin-bottom: 8px;
+  font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+}
+
+.development-section-heading p {
   margin: 0;
   color: var(--color-text-secondary);
-  font-size: 12px;
-  line-height: 1.5;
 }
 
-.directory .section-heading {
-  margin-bottom: 23px;
+.development-action-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  border-top: 1px solid var(--color-border);
 }
 
-@media (max-width: 900px) {
-  .gaming-hero {
-    grid-template-columns: 1fr;
-    gap: 26px;
-    padding-block: 36px 30px;
-  }
-
-  .platform-panel {
-    width: 100%;
-  }
-
-  .platform-roadmap-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.development-action-link {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
 }
 
-@media (max-width: 640px) {
-  .gaming-hero {
-    gap: 20px;
-    padding-block: 34px 26px;
-  }
+.development-action-link span {
+  color: var(--color-primary);
+}
 
-  .gaming-hero .eyebrow {
-    margin-bottom: 15px;
-  }
+.development-action-link:hover,
+.development-existing-links a:hover {
+  color: var(--color-primary);
+}
 
-  .gaming-hero h1 {
-    font-size: clamp(2.5rem, 9.5vw, 3.8rem);
-  }
-
-  .gaming-hero .hero-note {
-    margin-top: 15px;
-  }
-
-  .platform-panel {
-    padding: 17px;
-  }
-
-  .platform-roadmap {
-    padding-block: 10px 24px;
-  }
-
-  .roadmap-card {
-    min-height: 124px;
-    padding: 12px;
-  }
+.development-existing-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
 }
 
 .header-inner > .brand {
@@ -2076,6 +2093,68 @@ h2 {
   }
 }
 
+@media (max-width: 920px) {
+  .site-header.development-nav-active .header-inner {
+    position: relative;
+  }
+
+  .site-header.development-nav-active .header-inner > .header-action {
+    display: none;
+  }
+
+  .site-header.development-nav-active .header-controls {
+    margin-left: auto;
+  }
+
+  .site-header.development-nav-active .mobile-nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-header.development-nav-active .main-nav {
+    position: absolute;
+    z-index: 4;
+    top: calc(100% + 1px);
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: var(--space-2);
+    border: var(--border-default);
+    background: var(--panel-background);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .site-header.development-nav-active .main-nav.is-open {
+    display: flex;
+  }
+
+  .site-header.development-nav-active .nav-group > summary {
+    width: 100%;
+    min-height: 48px;
+    justify-content: space-between;
+    padding: 12px var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-header.development-nav-active .nav-group[open] > summary {
+    border-bottom-color: transparent;
+  }
+
+  .site-header.development-nav-active .nav-submenu {
+    position: static;
+    min-width: 0;
+    margin: 0 0 6px 12px;
+    padding: 0 0 4px 8px;
+    border: 0;
+    border-left: 1px solid var(--color-border);
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
 @media (max-width: 760px) {
   .header-inner > .main-nav {
     flex: initial;
@@ -2091,5 +2170,37 @@ h2 {
   .main-nav .nav-link[aria-current] {
     border-bottom-color: var(--color-border);
     border-inline-start: 2px solid var(--color-primary);
+  }
+}
+
+@media (max-width: 640px) {
+  .gaming-hero {
+    padding-block: 72px 64px;
+  }
+
+  .home-about-inner {
+    padding-block: 48px;
+  }
+
+  .development-home-hero {
+    padding-bottom: 44px;
+  }
+
+  .development-preview-notice {
+    padding: 14px;
+  }
+
+  .development-action-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .development-actions,
+  .development-existing {
+    padding-block: 28px 38px;
+  }
+
+  .development-existing-links {
+    display: grid;
+    gap: 8px;
   }
 }
