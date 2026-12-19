@@ -27,6 +27,24 @@
     <meta name="twitter:description" content="Use 26 practical utilities and five manual-first PC tools for the hardware and setup you already own.">
     <meta name="twitter:image" content="https://neoncoretools.com/assets/images/social-preview.png">
     <meta name="twitter:image:alt" content="NEON//CORE: digital tools for gaming, technology, and everyday life">
+    <noscript>
+      <style>
+        .directory-controls,
+        .recent-tools,
+        .results-status,
+        .empty-state {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "NEON//CORE",
+        "url": "https://neoncoretools.com/"
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -126,6 +144,9 @@
           <p class="section-intro">Search or filter all 26 tools by task. Save favourites and revisit recently used tools on this device.</p>
         </div>
 
+        <noscript>
+          <p class="directory-hint">The tool links below work without JavaScript. Search, filters, favorites, and history require JavaScript.</p>
+        </noscript>
         <div class="directory-controls">
           <div class="directory-filter-group">
             <div class="filter-list" role="group" aria-label="Filter tools by category">
@@ -160,7 +181,216 @@
         </section>
 
         <p class="results-status" id="results-status" aria-live="polite">Showing all 26 tools</p>
-        <div class="tool-grid" id="tool-grid" aria-describedby="results-status"></div>
+        <div class="tool-grid" id="tool-grid" aria-describedby="results-status">
+          <article class="surface-card tool-card" data-category="gaming" data-tool-id="mouse-sensitivity">
+            <a class="tool-card-link" href="tools/mouse-sensitivity-converter" aria-label="Open Mouse Sensitivity Converter">
+              <div class="tool-card-top"><span class="tool-number">NC / 01</span><span class="tool-category">Gaming &amp; Input</span></div>
+              <h3>Mouse Sensitivity Converter</h3>
+              <p>Convert supported FPS sensitivity scales, calculate eDPI, or estimate cm/360.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="gaming" data-tool-id="edpi-calculator">
+            <a class="tool-card-link" href="tools/edpi-calculator" aria-label="Open eDPI Calculator">
+              <div class="tool-card-top"><span class="tool-number">NC / 02</span><span class="tool-category">Gaming &amp; Input</span></div>
+              <h3>eDPI Calculator</h3>
+              <p>Calculate effective DPI from your mouse DPI and in-game sensitivity.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="technology" data-tool-id="cpu-comparison">
+            <a class="tool-card-link" href="tools/cpu-comparison" aria-label="Open CPU Comparison">
+              <div class="tool-card-top"><span class="tool-number">NC / 03</span><span class="tool-category">PC Hardware &amp; Compatibility</span></div>
+              <h3>CPU Comparison</h3>
+              <p>Compare CPU specifications you enter; this is not a live benchmark database.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="technology" data-tool-id="gpu-comparison">
+            <a class="tool-card-link" href="tools/gpu-comparison" aria-label="Open GPU Comparison">
+              <div class="tool-card-top"><span class="tool-number">NC / 04</span><span class="tool-category">PC Hardware &amp; Compatibility</span></div>
+              <h3>GPU Comparison</h3>
+              <p>Compare entered GPU specifications and theoretical memory bandwidth, not live benchmark scores.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="technology" data-tool-id="motherboard-ram-compatibility">
+            <a class="tool-card-link" href="tools/motherboard-ram-compatibility" aria-label="Open Motherboard &amp; RAM Compatibility">
+              <div class="tool-card-top"><span class="tool-number">NC / 05</span><span class="tool-category">PC Hardware &amp; Compatibility</span></div>
+              <h3>Motherboard &amp; RAM Compatibility</h3>
+              <p>Check entered CPU, motherboard, and RAM details for possible conflicts; verify fit with manufacturers.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="technology" data-tool-id="psu-wattage-estimator">
+            <a class="tool-card-link" href="tools/psu-wattage-estimator" aria-label="Open PSU Wattage Estimator">
+              <div class="tool-card-top"><span class="tool-number">NC / 06</span><span class="tool-category">PC Hardware &amp; Compatibility</span></div>
+              <h3>PSU Wattage Estimator</h3>
+              <p>Estimate planning wattage from component inputs and a configurable margin.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="displays-performance" data-tool-id="pc-bottleneck-explainer">
+            <a class="tool-card-link" href="tools/pc-bottleneck-explainer" aria-label="Open PC Bottleneck Explainer">
+              <div class="tool-card-top"><span class="tool-number">NC / 07</span><span class="tool-category">Displays &amp; Performance</span></div>
+              <h3>PC Bottleneck Explainer</h3>
+              <p>Explore possible workload limits using your system details and observed measurements; no exact FPS predictions.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="displays-performance" data-tool-id="refresh-rate-calculator">
+            <a class="tool-card-link" href="tools/refresh-rate-calculator" aria-label="Open Refresh Rate Calculator">
+              <div class="tool-card-top"><span class="tool-number">NC / 08</span><span class="tool-category">Displays &amp; Performance</span></div>
+              <h3>Refresh Rate Calculator</h3>
+              <p>Translate a refresh rate or FPS value into milliseconds per frame.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="displays-performance" data-tool-id="monitor-comparison">
+            <a class="tool-card-link" href="tools/monitor-comparison" aria-label="Open Monitor Comparison">
+              <div class="tool-card-top"><span class="tool-number">NC / 09</span><span class="tool-category">Displays &amp; Performance</span></div>
+              <h3>Monitor Comparison</h3>
+              <p>Compare monitor specifications and calculated display metrics using details you provide.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="displays-performance" data-tool-id="monitor-size-visualiser">
+            <a class="tool-card-link" href="tools/monitor-size-visualiser" aria-label="Open Monitor Size Visualiser">
+              <div class="tool-card-top"><span class="tool-number">NC / 10</span><span class="tool-category">Displays &amp; Performance</span></div>
+              <h3>Monitor Size Visualiser</h3>
+              <p>Compare the physical dimensions and pixel density of two displays.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="displays-performance" data-tool-id="ppi-calculator">
+            <a class="tool-card-link" href="tools/ppi-calculator" aria-label="Open PPI &amp; Screen Size Calculator">
+              <div class="tool-card-top"><span class="tool-number">NC / 11</span><span class="tool-category">Displays &amp; Performance</span></div>
+              <h3>PPI &amp; Screen Size Calculator</h3>
+              <p>Calculate display pixels per inch, pixel pitch, and dimensions from screen inputs.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="displays-performance" data-tool-id="aspect-ratio-calculator">
+            <a class="tool-card-link" href="tools/aspect-ratio-calculator" aria-label="Open Aspect Ratio Calculator">
+              <div class="tool-card-top"><span class="tool-number">NC / 12</span><span class="tool-category">Displays &amp; Performance</span></div>
+              <h3>Aspect Ratio Calculator</h3>
+              <p>Find a missing width or height from an aspect ratio, or simplify the ratio.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="displays-performance" data-tool-id="dead-pixel-screen-test">
+            <a class="tool-card-link" href="tools/dead-pixel-screen-test" aria-label="Open Dead Pixel &amp; Screen Test">
+              <div class="tool-card-top"><span class="tool-number">NC / 13</span><span class="tool-category">Displays &amp; Performance</span></div>
+              <h3>Dead Pixel &amp; Screen Test</h3>
+              <p>Use full-screen colours and patterns to help inspect pixels and screen artifacts.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="everyday" data-tool-id="download-time-calculator">
+            <a class="tool-card-link" href="tools/download-time-calculator" aria-label="Open Download Time Calculator">
+              <div class="tool-card-top"><span class="tool-number">NC / 14</span><span class="tool-category">Downloads &amp; Storage</span></div>
+              <h3>Download Time Calculator</h3>
+              <p>Estimate download duration from a file size and connection speed you provide.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="everyday" data-tool-id="data-transfer">
+            <a class="tool-card-link" href="tools/data-transfer-calculator" aria-label="Open Data Transfer Calculator">
+              <div class="tool-card-top"><span class="tool-number">NC / 15</span><span class="tool-category">Downloads &amp; Storage</span></div>
+              <h3>Data Transfer Calculator</h3>
+              <p>Calculate data volume, transfer time, or required speed from entered values.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="everyday" data-tool-id="storage-converter">
+            <a class="tool-card-link" href="tools/storage-converter" aria-label="Open Storage Converter">
+              <div class="tool-card-top"><span class="tool-number">NC / 16</span><span class="tool-category">Downloads &amp; Storage</span></div>
+              <h3>Storage Converter</h3>
+              <p>Convert storage values between decimal and binary units, from bytes to terabytes.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="everyday" data-tool-id="file-checksum-verifier">
+            <a class="tool-card-link" href="tools/file-checksum-verifier" aria-label="Open File Checksum Verifier">
+              <div class="tool-card-top"><span class="tool-number">NC / 17</span><span class="tool-category">Downloads &amp; Storage</span></div>
+              <h3>File Checksum Verifier</h3>
+              <p>Calculate a file's SHA-256 or SHA-512 checksum and compare it with a value you provide.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="development" data-tool-id="electricity-cost-calculator">
+            <a class="tool-card-link" href="tools/electricity-cost-calculator" aria-label="Open Electricity Cost Calculator">
+              <div class="tool-card-top"><span class="tool-number">NC / 18</span><span class="tool-category">General &amp; Data Tools</span></div>
+              <h3>Electricity Cost Calculator</h3>
+              <p>Estimate electricity cost from device wattage, usage time, and your energy rate.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="development" data-tool-id="password-generator">
+            <a class="tool-card-link" href="tools/password-generator" aria-label="Open Password Generator &amp; Strength Meter">
+              <div class="tool-card-top"><span class="tool-number">NC / 19</span><span class="tool-category">General &amp; Data Tools</span></div>
+              <h3>Password Generator &amp; Strength Meter</h3>
+              <p>Generate passwords locally and check their estimated strength without saving the value.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="development" data-tool-id="text-analyzer">
+            <a class="tool-card-link" href="tools/text-analyzer" aria-label="Open Text Analyzer">
+              <div class="tool-card-top"><span class="tool-number">NC / 20</span><span class="tool-category">General &amp; Data Tools</span></div>
+              <h3>Text Analyzer</h3>
+              <p>Count characters, words, and paragraphs while you edit text.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="development" data-tool-id="qr-code-generator">
+            <a class="tool-card-link" href="tools/qr-code-generator" aria-label="Open QR Code Generator">
+              <div class="tool-card-top"><span class="tool-number">NC / 21</span><span class="tool-category">General &amp; Data Tools</span></div>
+              <h3>QR Code Generator</h3>
+              <p>Create and download QR codes from links, text, contact details, Wi-Fi, or messages.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="development" data-tool-id="date-time-calculator">
+            <a class="tool-card-link" href="tools/date-time-calculator" aria-label="Open Date &amp; Time Calculator">
+              <div class="tool-card-top"><span class="tool-number">NC / 22</span><span class="tool-category">General &amp; Data Tools</span></div>
+              <h3>Date &amp; Time Calculator</h3>
+              <p>Find the difference between dates, shift dates, or count weekdays.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="development" data-tool-id="hash-generator">
+            <a class="tool-card-link" href="tools/hash-generator" aria-label="Open Hash Generator">
+              <div class="tool-card-top"><span class="tool-number">NC / 23</span><span class="tool-category">General &amp; Data Tools</span></div>
+              <h3>Hash Generator</h3>
+              <p>Generate SHA-256, SHA-384, or SHA-512 hashes from text or files.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="development" data-tool-id="json-formatter">
+            <a class="tool-card-link" href="tools/json-formatter" aria-label="Open JSON Formatter &amp; Validator">
+              <div class="tool-card-top"><span class="tool-number">NC / 24</span><span class="tool-category">General &amp; Data Tools</span></div>
+              <h3>JSON Formatter &amp; Validator</h3>
+              <p>Validate and format JSON, or minify it for compact output.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="development" data-tool-id="base64-encoder">
+            <a class="tool-card-link" href="tools/base64-encoder" aria-label="Open Base64 Encoder &amp; Decoder">
+              <div class="tool-card-top"><span class="tool-number">NC / 25</span><span class="tool-category">General &amp; Data Tools</span></div>
+              <h3>Base64 Encoder &amp; Decoder</h3>
+              <p>Encode text as Base64 or decode Base64 to UTF-8 locally.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+          <article class="surface-card tool-card" data-category="development" data-tool-id="colour-converter">
+            <a class="tool-card-link" href="tools/colour-converter" aria-label="Open Colour Converter &amp; Contrast Checker">
+              <div class="tool-card-top"><span class="tool-number">NC / 26</span><span class="tool-category">General &amp; Data Tools</span></div>
+              <h3>Colour Converter &amp; Contrast Checker</h3>
+              <p>Convert HEX, RGB, and HSL values and check colour contrast against WCAG.</p>
+              <div class="tool-card-bottom"><span class="development-status">Ready to use</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+        </div>
         <div class="empty-state" id="empty-state" hidden>
           <p class="mono-label" id="empty-title">NO MATCHES FOUND</p>
           <p id="empty-description">Try another search or choose a different category.</p>

@@ -5,7 +5,7 @@ const tools = [
     category: "gaming",
     description: "Convert supported FPS sensitivity scales, calculate eDPI, or estimate cm/360.",
     keywords: "mouse dpi cm/360 sensitivity aim gaming input fps settings",
-    href: "tools/mouse-sensitivity-converter.html",
+    href: "tools/mouse-sensitivity-converter",
   },
   {
     name: "Aspect Ratio Calculator",
@@ -13,7 +13,7 @@ const tools = [
     category: "displays-performance",
     description: "Find a missing width or height from an aspect ratio, or simplify the ratio.",
     keywords: "resolution widescreen 16:9 16:10 21:9 display gaming stream video clips steam deck",
-    href: "tools/aspect-ratio-calculator.html",
+    href: "tools/aspect-ratio-calculator",
   },
   {
     name: "Refresh Rate Calculator",
@@ -21,7 +21,7 @@ const tools = [
     category: "displays-performance",
     description: "Translate a refresh rate or FPS value into milliseconds per frame.",
     keywords: "fps hz frame time milliseconds gaming monitor stutter",
-    href: "tools/refresh-rate-calculator.html",
+    href: "tools/refresh-rate-calculator",
   },
   {
     name: "Storage Converter",
@@ -29,7 +29,7 @@ const tools = [
     category: "everyday",
     description: "Convert storage values between decimal and binary units, from bytes to terabytes.",
     keywords: "bytes kb mb gb tb disk storage space game install size",
-    href: "tools/storage-converter.html",
+    href: "tools/storage-converter",
   },
   {
     name: "Download Time Calculator",
@@ -37,7 +37,7 @@ const tools = [
     category: "everyday",
     description: "Estimate download duration from a file size and connection speed you provide.",
     keywords: "slow game downloads updates networking Mbps MB/s file size internet estimate windows linux macos",
-    href: "tools/download-time-calculator.html",
+    href: "tools/download-time-calculator",
   },
   {
     name: "Data Transfer Calculator",
@@ -45,7 +45,7 @@ const tools = [
     category: "everyday",
     description: "Calculate data volume, transfer time, or required speed from entered values.",
     keywords: "bandwidth upload download data rate game files network networking speed",
-    href: "tools/data-transfer-calculator.html",
+    href: "tools/data-transfer-calculator",
   },
   {
     name: "Text Analyzer",
@@ -53,7 +53,7 @@ const tools = [
     category: "development",
     description: "Count characters, words, and paragraphs while you edit text.",
     keywords: "text writing words letters lines",
-    href: "tools/text-analyzer.html",
+    href: "tools/text-analyzer",
   },
   {
     name: "QR Code Generator",
@@ -61,7 +61,7 @@ const tools = [
     category: "development",
     description: "Create and download QR codes from links, text, contact details, Wi-Fi, or messages.",
     keywords: "link url quick response scan wifi email phone sms",
-    href: "tools/qr-code-generator.html",
+    href: "tools/qr-code-generator",
   },
   {
     name: "PPI & Screen Size Calculator",
@@ -69,7 +69,7 @@ const tools = [
     category: "displays-performance",
     description: "Calculate display pixels per inch, pixel pitch, and dimensions from screen inputs.",
     keywords: "ppi pixels per inch pixel pitch display density resolution monitor laptop handheld steam deck screen",
-    href: "tools/ppi-calculator.html",
+    href: "tools/ppi-calculator",
   },
   {
     name: "eDPI Calculator",
@@ -77,7 +77,7 @@ const tools = [
     category: "gaming",
     description: "Calculate effective DPI from your mouse DPI and in-game sensitivity.",
     keywords: "edpi effective dpi mouse sensitivity gaming aim input settings",
-    href: "tools/edpi-calculator.html",
+    href: "tools/edpi-calculator",
   },
   {
     name: "Hash Generator",
@@ -85,7 +85,7 @@ const tools = [
     category: "development",
     description: "Generate SHA-256, SHA-384, or SHA-512 hashes from text or files.",
     keywords: "hash sha256 sha384 sha512 checksum cryptographic text file developer",
-    href: "tools/hash-generator.html",
+    href: "tools/hash-generator",
   },
   {
     name: "JSON Formatter & Validator",
@@ -93,7 +93,7 @@ const tools = [
     category: "development",
     description: "Validate and format JSON, or minify it for compact output.",
     keywords: "json format pretty print validate minify parse stringify config developer error",
-    href: "tools/json-formatter.html",
+    href: "tools/json-formatter",
   },
   {
     name: "Colour Converter & Contrast Checker",
@@ -101,7 +101,7 @@ const tools = [
     category: "development",
     description: "Convert HEX, RGB, and HSL values and check colour contrast against WCAG.",
     keywords: "colour color hex rgb hsl contrast wcag accessibility a11y design",
-    href: "tools/colour-converter.html",
+    href: "tools/colour-converter",
   },
   {
     name: "Date & Time Calculator",
@@ -109,7 +109,7 @@ const tools = [
     category: "development",
     description: "Find the difference between dates, shift dates, or count weekdays.",
     keywords: "date time calculator difference add subtract days working weekdays duration",
-    href: "tools/date-time-calculator.html",
+    href: "tools/date-time-calculator",
   },
   {
     name: "Base64 Encoder & Decoder",
@@ -117,7 +117,7 @@ const tools = [
     category: "development",
     description: "Encode text as Base64 or decode Base64 to UTF-8 locally.",
     keywords: "base64 encode decode utf-8 text conversion developer",
-    href: "tools/base64-encoder.html",
+    href: "tools/base64-encoder",
   },
   {
     name: "Electricity Cost Calculator",
@@ -125,7 +125,7 @@ const tools = [
     category: "development",
     description: "Estimate electricity cost from device wattage, usage time, and your energy rate.",
     keywords: "electricity cost watts kwh power consumption pc gaming idle energy",
-    href: "tools/electricity-cost-calculator.html",
+    href: "tools/electricity-cost-calculator",
   },
   {
     name: "Dead Pixel & Screen Test",
@@ -133,7 +133,7 @@ const tools = [
     category: "displays-performance",
     description: "Use full-screen colours and patterns to help inspect pixels and screen artifacts.",
     keywords: "monitor display dead pixel stuck pixel bad pixels screen test colour color issue",
-    href: "tools/dead-pixel-screen-test.html",
+    href: "tools/dead-pixel-screen-test",
   },
   {
     name: "Password Generator & Strength Meter",
@@ -141,7 +141,7 @@ const tools = [
     category: "development",
     description: "Generate passwords locally and check their estimated strength without saving the value.",
     keywords: "password generator strength security passphrase random account",
-    href: "tools/password-generator.html",
+    href: "tools/password-generator",
   },
   {
     name: "File Checksum Verifier",
@@ -149,7 +149,7 @@ const tools = [
     category: "everyday",
     description: "Calculate a file's SHA-256 or SHA-512 checksum and compare it with a value you provide.",
     keywords: "file hash checksum verify sha256 sha512 integrity download game installer",
-    href: "tools/file-checksum-verifier.html",
+    href: "tools/file-checksum-verifier",
   },
   {
     name: "Monitor Size Visualiser",
@@ -157,7 +157,7 @@ const tools = [
     category: "displays-performance",
     description: "Compare the physical dimensions and pixel density of two displays.",
     keywords: "monitor screen size visualiser visualizer dimensions aspect ratio display desk setup",
-    href: "tools/monitor-size-visualiser.html",
+    href: "tools/monitor-size-visualiser",
   },
   {
     name: "Monitor Comparison",
@@ -165,7 +165,7 @@ const tools = [
     category: "displays-performance",
     description: "Compare monitor specifications and calculated display metrics using details you provide.",
     keywords: "monitor display comparison specs resolution refresh rate size gaming high refresh",
-    href: "tools/monitor-comparison.html",
+    href: "tools/monitor-comparison",
   },
   {
     name: "CPU Comparison",
@@ -173,7 +173,7 @@ const tools = [
     category: "technology",
     description: "Compare CPU specifications you enter; this is not a live benchmark database.",
     keywords: "cpu processor comparison cores threads clock speed cache hardware gaming windows linux",
-    href: "tools/cpu-comparison.html",
+    href: "tools/cpu-comparison",
   },
   {
     name: "GPU Comparison",
@@ -181,7 +181,7 @@ const tools = [
     category: "technology",
     description: "Compare entered GPU specifications and theoretical memory bandwidth, not live benchmark scores.",
     keywords: "gpu graphics card comparison vram memory bandwidth hardware gaming windows linux macos",
-    href: "tools/gpu-comparison.html",
+    href: "tools/gpu-comparison",
   },
   {
     name: "Motherboard & RAM Compatibility",
@@ -189,7 +189,7 @@ const tools = [
     category: "technology",
     description: "Check entered CPU, motherboard, and RAM details for possible conflicts; verify fit with manufacturers.",
     keywords: "motherboard ram memory cpu socket ddr compatibility ecc pc build upgrade",
-    href: "tools/motherboard-ram-compatibility.html",
+    href: "tools/motherboard-ram-compatibility",
   },
   {
     name: "PSU Wattage Estimator",
@@ -197,7 +197,7 @@ const tools = [
     category: "technology",
     description: "Estimate planning wattage from component inputs and a configurable margin.",
     keywords: "psu power supply wattage estimate cpu gpu components gaming pc build upgrade",
-    href: "tools/psu-wattage-estimator.html",
+    href: "tools/psu-wattage-estimator",
   },
   {
     name: "PC Bottleneck Explainer",
@@ -205,7 +205,7 @@ const tools = [
     category: "displays-performance",
     description: "Explore possible workload limits using your system details and observed measurements; no exact FPS predictions.",
     keywords: "pc bottleneck cpu gpu ram vram performance utilisation utilization fps stutter frame time troubleshooting windows linux",
-    href: "tools/pc-bottleneck-explainer.html",
+    href: "tools/pc-bottleneck-explainer",
   },
 ];
 

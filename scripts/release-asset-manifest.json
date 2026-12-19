@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "candidateManifestSha256": "59b192615ca4c3f2aab275ddca580aba00eab62474742bef17d1f707c9e862d3",
+  "candidateManifestSha256": "1c3696c1fe19bd4236e5bbd824d78fb59022e41d3e9af7c511dcfcb00914bb05",
   "fileCount": 99,
-  "totalBytes": 1611027,
+  "totalBytes": 1632791,
   "deploymentInvoked": false,
   "files": [
     {
@@ -82,8 +82,8 @@
     },
     {
       "path": "css/tool-pages.css",
-      "bytes": 62690,
-      "sha256": "a584f42447ce44be84834a2c31750cc73bc3baf2b795c3cf10df1f57d0f39864"
+      "bytes": 63429,
+      "sha256": "b5936ef2bf86955742948c3eac7ea34649fbbd2560a5f3c37a0653f12b2f0544"
     },
     {
       "path": "css/upgrade-advisor.css",
@@ -127,8 +127,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 12721,
-      "sha256": "953e6264b7573a05b1a5e0114db22a630b71d80ea27dd9e6a5304a6f0d40ad1c"
+      "bytes": 32289,
+      "sha256": "60f4b56fbc1dade9d6aff3fdc384475e69d444f2652f2a2981b83bfdad048d3a"
     },
     {
       "path": "js/catalogue-validation.js",
@@ -187,8 +187,8 @@
     },
     {
       "path": "js/tool-directory.js",
-      "bytes": 18503,
-      "sha256": "01031d760d2f5dc1d909fc718afaf445318858cafefe54fd130eec3d82bbd742"
+      "bytes": 18373,
+      "sha256": "ae8e7bc7865228bfaa35158f5d9f9f22020215619c75a06fc1599710ad1538f8"
     },
     {
       "path": "js/tools/aspect-ratio-calculator.js",
@@ -367,133 +367,133 @@
     },
     {
       "path": "tools/aspect-ratio-calculator.html",
-      "bytes": 9495,
-      "sha256": "02df3f76c75402d59a6109a4fc333f37386bbef7dd39f1981d104f9c7c29bf8f"
+      "bytes": 9425,
+      "sha256": "526f543661f89e486bb1b91b77db5068c3280deae64d0085a3ffd9499bb484a0"
     },
     {
       "path": "tools/base64-encoder.html",
-      "bytes": 7304,
-      "sha256": "adffa9333a233f2ac638ac18ddb816cb8d0dacd27eebe3f41dd373bef1e23fc4"
+      "bytes": 7274,
+      "sha256": "7bc9891db9ff99affe73fc49917f4160edb8cd2394c4a0759d06835e8e470801"
     },
     {
       "path": "tools/colour-converter.html",
-      "bytes": 10041,
-      "sha256": "5c70d19825f829b8cb437991d90b4f358266486d4374921f93532edd7fcb3474"
+      "bytes": 10011,
+      "sha256": "359fcae45bc224611f648711c3fb58940851427f0ccd924d39203e8d0105d8b6"
     },
     {
       "path": "tools/cpu-comparison.html",
-      "bytes": 32663,
-      "sha256": "5bedfb77ed437396b4db5f0b4ca2105a4cfdcd6145ba38eb22239a5c72542d97"
+      "bytes": 33110,
+      "sha256": "4931d4c247b74a6b1941c87136e1ab0b207c09f2b1ba294c4af3a5af7b65f96c"
     },
     {
       "path": "tools/data-transfer-calculator.html",
-      "bytes": 15798,
-      "sha256": "b89f35912accb10632443db4a63ea8a67b14deaea62a84d5e3d10497438a1d3c"
+      "bytes": 15728,
+      "sha256": "675418674f9fea7d876dd2987937a250c41fde9102c9a5efdbdb0d981c79ac9e"
     },
     {
       "path": "tools/date-time-calculator.html",
-      "bytes": 11521,
-      "sha256": "fd04e51550a62a1ee0b7bc78b7baa3f7af9df20032d8c48feb2a8bfa9462755d"
+      "bytes": 11894,
+      "sha256": "732f50ebf7aaf840380d48e6fd0838cad6c4f9a7a07723a0c4ce70bcee4cff65"
     },
     {
       "path": "tools/dead-pixel-screen-test.html",
-      "bytes": 9410,
-      "sha256": "75641c1e3e71979583544d8315a4b96db98cee8a55fea4a63fabee9b53645a2c"
+      "bytes": 9340,
+      "sha256": "37824651eaf345e5bd6b92bc2278f15b6b1704193110c6d73a4e6cf5759cbf6f"
     },
     {
       "path": "tools/download-time-calculator.html",
-      "bytes": 8312,
-      "sha256": "1a3706b200e066049387d1bc909ea9ada7e5f531712c47aecb6e68700f75c8cb"
+      "bytes": 8713,
+      "sha256": "1424e375e3e9e63f21e852f674d1aecd6898563a5c00e421e7cb86a8f0570fe4"
     },
     {
       "path": "tools/edpi-calculator.html",
-      "bytes": 10828,
-      "sha256": "67b75be76e7186843f8fc9903e118eae842baa71e45b3363f5ac9354793cad27"
+      "bytes": 11143,
+      "sha256": "43ad15a5ae12e80254ccf7ac7cc076eb4a6e36364350d245e921547023989548"
     },
     {
       "path": "tools/electricity-cost-calculator.html",
-      "bytes": 11046,
-      "sha256": "0cddcb50f87761a76b79af04e8c554d5e19bbe3673fc68b7228a8f6ce7577a32"
+      "bytes": 11016,
+      "sha256": "009efcdea2df1afcdd17f913b254b623b9e73735f734de48f36ea94f8cd9430f"
     },
     {
       "path": "tools/file-checksum-verifier.html",
-      "bytes": 10316,
-      "sha256": "70e344323d1a14118d3824260e661f7109241e01caa891b8afc13da550e9d971"
+      "bytes": 10246,
+      "sha256": "bae3a2a496362cf102b7f0b5e52717b057491bad7c0b596bd2989a1222dc2987"
     },
     {
       "path": "tools/gpu-comparison.html",
-      "bytes": 39023,
-      "sha256": "6c8cd63505597cbd79468d900859c362e7a3b8644b5d72dede8def1bca5c21bb"
+      "bytes": 39436,
+      "sha256": "3ccaeb40ca20750a9229dd4a701fcec9aded7ea2584090e3f263304a769e495f"
     },
     {
       "path": "tools/hash-generator.html",
-      "bytes": 10992,
-      "sha256": "71a9e9bcc0cc6f893ebfb4125383b2980be8b5d4bb0db47ff60c94e7affb2061"
+      "bytes": 10922,
+      "sha256": "1d8f6a7690228893e35927ba12180fd4b33f3e11b481622d47762c76c3e7a851"
     },
     {
       "path": "tools/json-formatter.html",
-      "bytes": 8097,
-      "sha256": "7a2ed9343877a1604594adc2a0325812578f2102ff56a25ea207a3b3e9387956"
+      "bytes": 8027,
+      "sha256": "cd477d5cf94aabbc94d4dcff39ea4dd0bca35ee82ee015ab1880501d86d68c3f"
     },
     {
       "path": "tools/monitor-comparison.html",
-      "bytes": 31877,
-      "sha256": "f98976166fd6538c61e0fb8b654f017b7a2259b503bf57795628778d04d94191"
+      "bytes": 32335,
+      "sha256": "869a4986c0b8b17040875890d47cad634ad950835b64f3efddc5306384f853e1"
     },
     {
       "path": "tools/monitor-size-visualiser.html",
-      "bytes": 19132,
-      "sha256": "1e8167e96ae9a66a7f717eb1d35b51ee4654a8fa45080dc1cb70b0de2c16b44c"
+      "bytes": 19062,
+      "sha256": "98d4d0adc44b9f75d8627896692ded74acb0bf871e3675832239daf06be6951d"
     },
     {
       "path": "tools/motherboard-ram-compatibility.html",
-      "bytes": 29618,
-      "sha256": "1451ebbcd57cf40c1f9e1d3cc7fae2fd0fccb4addabb9c5edca4cdbeb995b7cb"
+      "bytes": 29548,
+      "sha256": "61843c8ad119987dc9aa739f5270bf62cfcd2bd5929fb93c9064df6c10765e47"
     },
     {
       "path": "tools/mouse-sensitivity-converter.html",
-      "bytes": 13716,
-      "sha256": "c90a7cbf4045c0aa1acbf12988c44bbc3b6b67922bc4fb1d257516da99cb079f"
+      "bytes": 13646,
+      "sha256": "8dded6954fcf9323b80f7d9125bc6a3f142ab9980d61161069d99da3d775f8ee"
     },
     {
       "path": "tools/password-generator.html",
-      "bytes": 12648,
-      "sha256": "298587db8bf5184f79004bf255e94b5978d1e7c573fc39e39f814cda2926e778"
+      "bytes": 12578,
+      "sha256": "3696b2518cf2c19b837bc6c976fa28dd28c5f2b653720d5a46720ca406dc8d37"
     },
     {
       "path": "tools/pc-bottleneck-explainer.html",
-      "bytes": 31437,
-      "sha256": "93cea2ee9d9f7f7510ecf5832236c152f89504281bc5e56eb700aff8b40805a5"
+      "bytes": 31367,
+      "sha256": "4ec9df73635b8399933dce8c0124cbcd587dc507cd99f333b9f8841ac10a8c15"
     },
     {
       "path": "tools/ppi-calculator.html",
-      "bytes": 9057,
-      "sha256": "ca07365c15ebfcba681b960f3111c83f68f7c9c8592cd4e5a10dfb9b0b3eb322"
+      "bytes": 8987,
+      "sha256": "b8df962081c72d69303848d719d888b0f58f0ee027472359c3bd5e31bde2aead"
     },
     {
       "path": "tools/psu-wattage-estimator.html",
-      "bytes": 26761,
-      "sha256": "5ddf5db558eb50bf8feddfeeeae94c70f7c97c7aa4fcbd506d596077e0a9b0cb"
+      "bytes": 26691,
+      "sha256": "67a20f16493d82e8ccf50c0ee5f06b3a55976b816c5a7222596b98b020528c0e"
     },
     {
       "path": "tools/qr-code-generator.html",
-      "bytes": 14123,
-      "sha256": "6ee79a585a21c2bd48928a746aef157b1d55ed6d0d4db467c9f9b199d805a95a"
+      "bytes": 14053,
+      "sha256": "26ba313b847d8f38845e434d959d6b75bc9f632540ed242b606ab29770ccdd7d"
     },
     {
       "path": "tools/refresh-rate-calculator.html",
-      "bytes": 7666,
-      "sha256": "9c8544a8af84364c301fcf9ab5385f72a32f72ac18ae4db6dd60d6102c8fb116"
+      "bytes": 8056,
+      "sha256": "e41559672b41ec3ddb6b009a3a7ed3a3b6d02b16b405c510b80c7ccfabb6496a"
     },
     {
       "path": "tools/storage-converter.html",
-      "bytes": 8878,
-      "sha256": "dfb8ede9d2ef52c450404858d339f8bdc12865e3d4d5a911206e64eaff55120d"
+      "bytes": 8808,
+      "sha256": "37011eb1230d07b9de0a19e2281b9448031a45448f74e4ead2e20ea30ec0b0fe"
     },
     {
       "path": "tools/text-analyzer.html",
-      "bytes": 8150,
-      "sha256": "409aa962e8dbc6bc8808be7d391133542a7c21f27dd957bb7667e85d4fc250a5"
+      "bytes": 8080,
+      "sha256": "39dca6bf6f8e43170e40a57a98bd3f498b9c44ecbc8c698eca9782ba7563bcf3"
     },
     {
       "path": "upgrade-advisor.html",

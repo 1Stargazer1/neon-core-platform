@@ -23,7 +23,7 @@ test("approved release contains exactly the accepted candidate assets and hashes
   const result = await buildApprovedRelease({ outputDirectory });
 
   assert.equal(result.fileCount, 99);
-  assert.equal(result.totalBytes, 1_611_027);
+  assert.equal(result.totalBytes, 1_632_791);
   assert.deepEqual(result.files, assets.map((asset) => asset.path));
 
   for (const asset of assets) {

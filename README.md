@@ -4,13 +4,13 @@ A responsive, static website for a growing collection of gaming, technology, and
 
 ## Run locally
 
-Opening `index.html` is enough for a quick visual preview. For reliable cross-page LocalStorage testing, run the site from one local server origin because browsers handle storage for `file://` pages differently. Open PowerShell in this folder and run:
+Opening `index.html` is enough for a quick visual preview. For cross-page LocalStorage testing and canonical extensionless tool routes, run the site from one local server origin. Open PowerShell in this folder and run:
 
 ```powershell
-py -m http.server 8000
+node scripts/preview-local.mjs
 ```
 
-Then visit [http://localhost:8000](http://localhost:8000). Press `Ctrl+C` in PowerShell to stop the server.
+Then visit [http://localhost:8000](http://localhost:8000). The preview serves extensionless HTML routes from their matching `.html` source files without redirecting. Press `Ctrl+C` in PowerShell to stop the server.
 
 To test the software directory, visit [http://localhost:8000/software.html](http://localhost:8000/software.html). The page loads its catalogue from `data/software.json`; use an HTTP server rather than opening the page directly as a file.
 
@@ -109,7 +109,7 @@ Use the star on any directory card to add or remove a favorite. The Favorites fi
 
 The Cloudflare Workers Build for `main` runs `scripts/deploy-production.mjs`. It verifies and stages only the 99 files listed in `scripts/release-asset-manifest.json`; each file's size and SHA-256 must match the accepted release inventory before deployment. The older `scripts/build-production.mjs` and `scripts/production-asset-manifest.json` remain available for the historical Phase 1 build, but are not used by the current production deploy command.
 
-Run the focused build checks with `node --test tests/approved-release-build.test.mjs tests/production-build.test.mjs`. The approved-release builder writes only the allowlisted website assets into `.production`; build scripts, tests, and inventory files are not included in the deployed asset set.
+Run the accepted-release checks with `node --test tests/approved-release-build.test.mjs tests/production-build.test.mjs`. For an unapproved owner-review candidate, run `node --test tests/proposed-release.test.mjs tests/static-tool-discovery.test.mjs tests/preview-local.test.mjs tests/production-build.test.mjs`. The approved-release test intentionally rejects changes to pinned assets; do not update its hashes until separate release authorization. The approved-release builder writes only the allowlisted website assets into `.production`; build scripts, tests, and inventory files are not included in the deployed asset set.
 
 ## Design system
 
